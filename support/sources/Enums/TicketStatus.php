@@ -1,0 +1,30 @@
+<?php
+
+namespace IPS\support\sources\Enums;
+
+use Illuminate\Support\Str;
+
+enum TicketStatus: string
+{
+    case NEW = 'new';
+    case OPEN = 'open';
+    case PENDING = 'pending';
+    case ON_HOLD = 'on_hold';
+    case SOLVED = 'solved';
+    case CLOSED = 'closed';
+
+    public function getLabel(): string
+    {
+        return Str::of($this->value)
+            ->replace('_', ' ')
+            ->title()
+            ->toString();
+    }
+
+    public function getBadge(): string
+    {
+        return match ($this) {
+            TicketStatus::NEW, TicketStatus::OPEN => 'ipsBadge--intermediary'
+        };
+    }
+}

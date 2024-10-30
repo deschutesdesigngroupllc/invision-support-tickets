@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<build>
+ <module key="admin/system"><![CDATA[{"default_controller":"tickets","protected":0,"default":1}]]></module>
+ <module key="front/tickets"><![CDATA[{"default_controller":"","protected":0,"default":0}]]></module>
+</build>

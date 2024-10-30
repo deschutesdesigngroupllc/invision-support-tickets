@@ -1,0 +1,8 @@
+{
+    "name": "deschutesdesigngroupllc/invision-support-tickets",
+    "version": "1.0.0",
+    "require": {
+        "illuminate/support": "^11.30",
+        "illuminate/filesystem": "^11.30"
+    }
+}

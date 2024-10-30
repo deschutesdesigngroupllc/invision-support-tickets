@@ -1,0 +1,9 @@
+{
+    "core": {
+        "EditorLocations": {
+            "Note": "IPS\\support\\extensions\\core\\EditorLocations\\Note",
+            "Reply": "IPS\\support\\extensions\\core\\EditorLocations\\Reply",
+            "Ticket": "IPS\\support\\extensions\\core\\EditorLocations\\Ticket"
+        }
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "system": {
+        "tickets": {
+            "tab": "support",
+            "controller": "tickets",
+            "do": "",
+            "restriction": "tickets_manage",
+            "subcontrollers": ""
+        },
+        "severities": {
+            "tab": "support",
+            "controller": "severities",
+            "do": "",
+            "restriction": "severities_manage",
+            "subcontrollers": ""
+        },
+        "priorities": {
+            "tab": "support",
+            "controller": "priorities",
+            "do": "",
+            "restriction": "priorities_manage",
+            "subcontrollers": ""
+        },
+        "settings": {
+            "tab": "support",
+            "controller": "settings",
+            "do": "",
+            "restriction": "settings_manage",
+            "subcontrollers": ""
+        }
+    }
+}

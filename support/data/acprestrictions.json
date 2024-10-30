@@ -1,0 +1,16 @@
+{
+    "system": {
+        "settings": {
+            "settings_manage": "settings_manage"
+        },
+        "tickets": {
+            "tickets_manage": "tickets_manage"
+        },
+        "severities": {
+            "severities_manage": "severities_manage"
+        },
+        "priorities": {
+            "priorities_manage": "priorities_manage"
+        }
+    }
+}

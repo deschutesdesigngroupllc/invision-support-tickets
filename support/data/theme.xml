@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme name="Default" author_name="Invision Power Services, Inc" author_url="https://www.invisioncommunity.com">
+ <template template_group="global" template_name="ticketBadge" template_data="$badgeType=null, $name, $size='', $icon=null, $additionalClasses=array(), $style=null" template_location="global" template_app="support"><![CDATA[<div class='ipsBadge {{if $size}}ipsBadge--{$size}{{endif}} {{if $badgeType}}{$badgeType}{{endif}} {{foreach $additionalClasses as $class}}{$class} {{endforeach}}' title='{$name}' data-ipsTooltip {{if $style}}style="{$style}"{{endif}}>
+    {{if $icon}}<i class="fa {$icon}"></i> {{endif}}{$name}
+</div>]]></template>
+</theme>

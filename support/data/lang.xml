@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language>
+ <app key="support" version="10000">
+  <word key="__app_support" js="0">Support</word>
+  <word key="menutab__support" js="0">Support</word>
+  <word key="menutab__support_icon" js="0">headset</word>
+  <word key="menu__support_system" js="0">System</word>
+  <word key="menu__support_system_tickets" js="0">Tickets</word>
+  <word key="menu__support_system_settings" js="0">Settings</word>
+  <word key="menu__support_system_severities" js="0">Severities</word>
+  <word key="menu__support_system_priorities" js="0">Priorities</word>
+  <word key="module__support_tickets" js="0">Support Tickets</word>
+  <word key="support_ticket" js="0">Ticket</word>
+  <word key="support_ticket_notes" js="0">Notes</word>
+  <word key="support_tickets_id" js="0">ID</word>
+  <word key="support_tickets_member_id" js="0">Member</word>
+  <word key="support_tickets_assigned_member_id" js="0">Assigned To</word>
+  <word key="support_tickets_subject" js="0">Subject</word>
+  <word key="support_tickets_content" js="0">Content</word>
+  <word key="support_tickets_priority" js="0">Priority</word>
+  <word key="support_tickets_severity" js="0">Severity</word>
+  <word key="support_tickets_status" js="0">Status</word>
+  <word key="support_tickets_notes" js="0">Notes</word>
+  <word key="support_tickets_updated_at" js="0">Updated At</word>
+  <word key="support_tickets_created_at" js="0">Created At</word>
+  <word key="r__tickets" js="0">Tickets</word>
+  <word key="r__tickets_manage" js="0">Can manage tickets?</word>
+  <word key="r__severities" js="0">Severities</word>
+  <word key="r__severities_manage" js="0">Can manage severities?</word>
+  <word key="r__priorities" js="0">Priorities</word>
+  <word key="r__priorities_manage" js="0">Can manage priorities?</word>
+  <word key="support_tickets" js="0">Support Tickets</word>
+ </app>
+</language>
