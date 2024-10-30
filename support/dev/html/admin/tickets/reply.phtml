@@ -1,0 +1,13 @@
+<ips:template parameters="$reply, $date, $author" />
+
+<div class="i-display_flex i-flex-direction_column i-gap_1">
+    <div>
+        {$reply|raw}
+    </div>
+    <div class="i-font-weight_700 ">
+        {datetime="$date"}
+    </div>
+    <div>
+        {member="link()" id="$author" raw="true"}
+    </div>
+</div>

@@ -8,14 +8,17 @@ use const IPS\Helpers\Table\SEARCH_MEMBER;
 use const IPS\Helpers\Table\SEARCH_NODE;
 use const IPS\Helpers\Table\SEARCH_SELECT;
 
+use Exception;
 use Illuminate\Support\Str;
 use IPS\DateTime;
+use IPS\Db;
 use IPS\Dispatcher;
 use IPS\Helpers\Table\Db as TableDb;
 use IPS\Http\Url;
 use IPS\Member;
 use IPS\Node\Controller;
 use IPS\Output;
+use IPS\Request;
 use IPS\support\Priority;
 use IPS\support\Reply;
 use IPS\support\Severity;
@@ -199,6 +202,15 @@ class tickets extends Controller
                 'data' => ['ipsDialog' => '', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('reply')],
             ];
 
+            $buttons['view'] = [
+                'icon' => 'comments',
+                'title' => 'replies',
+                'link' => $this->url->setQueryString([
+                    'do' => 'replies',
+                    'id' => data_get($row, 'support_tickets_id'),
+                ])->csrf(),
+            ];
+
             $buttons['edit'] = [
                 'icon' => 'pencil',
                 'title' => 'edit',
@@ -220,23 +232,73 @@ class tickets extends Controller
             return $buttons;
         };
 
-        $filters = [];
-
-        foreach (TicketStatus::cases() as $status) {
-            $filters["support_tickets_status_$status->value"] = ['support_tickets_status=?', $status->value];
-        }
-
-        $table->filters = $filters;
+        $table->filters['support_tickets_filter_assigned'] = ['support_tickets_assigned_member_id=?', Member::loggedIn()->member_id];
+        $table->filters['support_tickets_filter_assigned_needing_reply'] = ['support_tickets_assigned_member_id=? AND '.Db::i()->findInSet('support_tickets_status', [TicketStatus::OPEN->value, TicketStatus::NEW->value]), Member::loggedIn()->member_id];
+        $table->filters['support_tickets_filter_new'] = ['support_tickets_status=?', TicketStatus::NEW->value];
+        $table->filters['support_tickets_filter_needing_reply'] = [Db::i()->findInSet('support_tickets_status', [TicketStatus::OPEN->value, TicketStatus::NEW->value])];
+        $table->filters['support_tickets_filter_waiting_reply'] = [Db::i()->findInSet('support_tickets_status', [TicketStatus::PENDING->value])];
+        $table->filters['support_tickets_filter_solved'] = ['support_tickets_status=?', TicketStatus::SOLVED->value];
 
         Output::i()->sidebar['actions']['add'] = [
             'primary' => true,
             'icon' => 'plus',
             'title' => 'add',
-            'link' => $this->url->setQueryString('do', 'form'),
+            'link' => $this->url->setQueryString('do', 'form')->csrf(),
             'data' => [],
         ];
 
         Output::i()->title = Member::loggedIn()->language()->addToStack('support_tickets');
+        Output::i()->output = (string) $table;
+    }
+
+    /**
+     * @throws Exception
+     */
+    protected function replies(): void
+    {
+        if (! $id = Request::i()->id) {
+            throw new Exception('Please provide a ticket ID.');
+        }
+
+        try {
+            $ticket = Ticket::load($id);
+        } catch (\OutOfRangeException $exception) {
+            throw new Exception('The ticket you provided could not be found.');
+        }
+
+        $table = new TableDb(Reply::$databaseTable, Url::internal('app=support&module=system&controller=tickets&do=replies')->setQueryString('id', $id), ['support_tickets_replies_ticket_id=?', $id]);
+        $table->include = ['support_tickets_replies_content'];
+        $table->sortBy = $table->sortBy ?: 'support_tickets_replies_created_at';
+        $table->sortDirection = $table->sortDirection ?: 'desc';
+
+        $table->quickSearch = 'support_tickets_replies_content';
+
+        $table->tableTemplate = [Theme::i()->getTemplate('tables', 'core', 'admin'), 'table'];
+        $table->rowsTemplate = [Theme::i()->getTemplate('tables', 'core', 'admin'), 'rows'];
+
+        $table->parsers = [
+            'support_tickets_replies_content' => function ($value, $row) {
+                return Theme::i()->getTemplate('tickets', 'support', 'admin')->reply(
+                    reply: data_get($row, 'support_tickets_replies_content'),
+                    date: data_get($row, 'support_tickets_replies_created_at'),
+                    author: data_get($row, 'support_tickets_replies_member_id')
+                );
+            },
+        ];
+
+        Output::i()->sidebar['actions']['add'] = [
+            'primary' => true,
+            'icon' => 'plus',
+            'title' => 'reply',
+            'link' => $this->url->setQueryString([
+                'subnode' => 1,
+                'do' => 'form',
+                'parent' => $id,
+            ]),
+            'data' => ['ipsDialog' => '', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('reply')],
+        ];
+
+        Output::i()->title = $ticket->subject;
         Output::i()->output = (string) $table;
     }
 }
