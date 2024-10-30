@@ -2,6 +2,7 @@
 
 namespace IPS\support;
 
+use Illuminate\Support\Str;
 use IPS\DateTime;
 use IPS\Helpers\Form;
 use IPS\Member;
@@ -27,6 +28,8 @@ class Ticket extends Model implements Permissions
     protected static array $multitons = [];
 
     public static string $nodeTitle = 'support_tickets';
+
+    public static ?string $subnodeClass = Reply::class;
 
     protected static array $databaseIdFields = ['support_tickets_id'];
 
@@ -55,12 +58,15 @@ class Ticket extends Model implements Permissions
 
     public function form(Form &$form): void
     {
+        $ticketHash = Str::random();
+        $noteHash = Str::random();
+
         $form->addTab('support_ticket');
         $form->add(new Form\Text('support_tickets_subject', $this->subject ?? '', true));
-        $form->add(new Form\Editor('support_tickets_content', $this->content ?? '', false, [
+        $form->add(new Form\Editor('support_tickets_content', $this->content ?? '', true, [
             'app' => 'support',
             'key' => 'Ticket',
-            'autoSaveKey' => optional($this->id, fn ($id) => "support_ticket_$id") ?? 'support_ticket',
+            'autoSaveKey' => optional($this->id, fn ($id) => "support_ticket_$id") ?? "support_ticket_$ticketHash",
         ]));
         $form->add(new Form\Select('support_tickets_status', $this->status ?? 'new', true, [
             'options' => collect(TicketStatus::cases())->mapWithKeys(fn (TicketStatus $status) => [$status->value => $status->getLabel()])->toArray(),
@@ -72,13 +78,13 @@ class Ticket extends Model implements Permissions
             'class' => Severity::class,
         ]));
         $form->add(new Form\Member('support_tickets_member_id', $this->member_id ? Member::load($this->member_id) : null, true));
-        $form->add(new Form\Member('support_tickets_assigned_member_id', $this->assigned_member_id ? Member::load($this->assigned_member_id) : null, true));
+        $form->add(new Form\Member('support_tickets_assigned_member_id', $this->assigned_member_id ? Member::load($this->assigned_member_id) : Member::loggedIn(), true));
 
         $form->addTab('support_ticket_notes');
-        $form->add(new Form\Editor('support_tickets_notes', $this->content ?? '', false, [
+        $form->add(new Form\Editor('support_tickets_notes', $this->notes ?? '', false, [
             'app' => 'support',
             'key' => 'Note',
-            'autoSaveKey' => optional($this->id, fn ($id) => "support_ticket_note_$id") ?? 'support_ticket_note',
+            'autoSaveKey' => optional($this->id, fn ($id) => "support_ticket_note_$id") ?? "support_ticket_note_$noteHash",
         ]));
     }
 
@@ -113,6 +119,7 @@ class Ticket extends Model implements Permissions
             $this->created_at = DateTime::create()->getTimestamp();
         }
 
+        $this->member_id = Member::loggedIn()->member_id;
         $this->updated_at = DateTime::create()->getTimestamp();
 
         parent::save();

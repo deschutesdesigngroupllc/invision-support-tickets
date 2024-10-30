@@ -17,6 +17,7 @@ use IPS\Member;
 use IPS\Node\Controller;
 use IPS\Output;
 use IPS\support\Priority;
+use IPS\support\Reply;
 use IPS\support\Severity;
 use IPS\support\sources\Enums\TicketStatus;
 use IPS\support\Ticket;
@@ -45,7 +46,7 @@ class tickets extends Controller
     protected function manage(): void
     {
         $table = new TableDb(Ticket::$databaseTable, Url::internal('app=support&module=system&controller=tickets'));
-        $table->include = ['support_tickets_id', 'support_tickets_subject', 'support_tickets_member_id', 'support_tickets_assigned_member_id', 'support_tickets_status', 'support_tickets_priority', 'support_tickets_severity', 'support_tickets_updated_at', 'support_tickets_created_at'];
+        $table->include = ['support_tickets_id', 'support_tickets_subject', 'support_tickets_member_id', 'support_tickets_assigned_member_id', 'support_tickets_status', 'support_tickets_priority', 'support_tickets_severity', 'support_tickets_replies', 'support_tickets_replies_last_at', 'support_tickets_updated_at', 'support_tickets_created_at'];
         $table->sortBy = $table->sortBy ?: 'support_tickets_created_at';
         $table->sortDirection = $table->sortDirection ?: 'desc';
 
@@ -142,6 +143,32 @@ class tickets extends Controller
                     style: "background-color: $severity->color; color: #ffffff"
                 );
             },
+            'support_tickets_replies' => function ($value, $row) {
+                try {
+                    $ticket = Ticket::load(data_get($row, 'support_tickets_id'));
+                } catch (\OutOfRangeException $exception) {
+                    return '-';
+                }
+
+                return $ticket->childrenCount();
+            },
+            'support_tickets_replies_last_at' => function ($value, $row) {
+                try {
+                    $ticket = Ticket::load(data_get($row, 'support_tickets_id'));
+                } catch (\OutOfRangeException $exception) {
+                    return '-';
+                }
+
+                /** @var Reply $reply */
+                $reply = collect($ticket->children())->last();
+
+                if (blank($reply)) {
+                    return '-';
+                }
+
+                return Member::load($reply->member_id)->link();
+
+            },
             'support_tickets_created_at' => function ($value) {
                 if (is_null($value)) {
                     return '-';
@@ -160,6 +187,17 @@ class tickets extends Controller
 
         $table->rowButtons = function ($row) {
             $buttons = [];
+
+            $buttons['reply'] = [
+                'icon' => 'reply',
+                'title' => 'reply',
+                'link' => $this->url->setQueryString([
+                    'subnode' => 1,
+                    'do' => 'form',
+                    'parent' => data_get($row, 'support_tickets_id'),
+                ])->csrf(),
+                'data' => ['ipsDialog' => '', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('reply')],
+            ];
 
             $buttons['edit'] = [
                 'icon' => 'pencil',

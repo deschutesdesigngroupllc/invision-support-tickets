@@ -15,6 +15,7 @@ $lang = [
     'module__support_tickets' => 'Support Tickets',
 
     'support_ticket' => 'Ticket',
+    'support_ticket_reply' => 'Reply',
     'support_ticket_notes' => 'Notes',
     'support_tickets_id' => 'ID',
     'support_tickets_member_id' => 'Member',
@@ -25,8 +26,12 @@ $lang = [
     'support_tickets_severity' => 'Severity',
     'support_tickets_status' => 'Status',
     'support_tickets_notes' => 'Notes',
+    'support_tickets_replies' => 'Replies',
+    'support_tickets_replies_last_at' => 'Last Reply',
     'support_tickets_updated_at' => 'Updated At',
     'support_tickets_created_at' => 'Created At',
+
+    'support_tickets_replies_content' => 'Reply',
 
     'r__tickets' => 'Tickets',
     'r__tickets_manage' => 'Can manage tickets?',

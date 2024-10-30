@@ -24,7 +24,10 @@ enum TicketStatus: string
     public function getBadge(): string
     {
         return match ($this) {
-            TicketStatus::NEW, TicketStatus::OPEN => 'ipsBadge--intermediary'
+            TicketStatus::NEW, TicketStatus::OPEN => 'ipsBadge--intermediary',
+            TicketStatus::PENDING, TicketStatus::ON_HOLD => 'ipsBadge--pending',
+            TicketStatus::SOLVED => 'ipsBadge--solved',
+            TicketStatus::CLOSED => 'ipsBadge--locked',
         };
     }
 }
