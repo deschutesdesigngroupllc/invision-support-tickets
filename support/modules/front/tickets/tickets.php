@@ -129,7 +129,9 @@ class tickets extends Controller
         $form->add(new Form\Text('support_tickets_subject', null, true));
 
         if (Settings::i()->support_tickets_commerce_enable) {
-            $form->add(new Form\Select('support_tickets_purchase_ids', null, false, [
+            $form->add(new Form\Select('support_tickets_purchase_ids', -1, false, [
+                'unlimited' => -1,
+                'unlimitedLang' => 'support_tickets_purchase_ids_none',
                 'multiple' => true,
                 'options' => collect(Purchase::loadByOwner(Member::loggedIn()))->sort(fn (Purchase $purchase) => $purchase->start)->mapWithKeys(function (Purchase $purchase) {
                     return [$purchase->id => Ticket::getPurchaseName($purchase)];
@@ -156,6 +158,12 @@ class tickets extends Controller
             $ticket->priority = data_get($values, 'support_tickets_priority')->id;
             $ticket->severity = data_get($values, 'support_tickets_severity')->id;
             $ticket->status = TicketStatus::NEW->value;
+
+            $purchaseIds = data_get($values, 'support_tickets_purchase_ids');
+            if (array_key_exists('support_tickets_purchase_ids', $values) && $purchaseIds !== -1) {
+                $ticket->purchase_ids = json_encode($purchaseIds);
+            }
+
             $ticket->save();
 
             Output::i()->redirect(Ticket::viewUrl(), 'support_tickets_new_success');

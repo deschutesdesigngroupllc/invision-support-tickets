@@ -68,7 +68,7 @@
                 <div class="i-padding_2 i-text-align_start">
                     {{if count($ticket->getPurchases())}}
                         {{foreach $ticket->getPurchases() as $purchaseId => $purchase}}
-                            <div class="i-color_contrast i-padding-top_1 i-padding-bottom_1">
+                            <div class="i-color_contrast i-gap_2">
                                 <a href="{url='app=nexus&module=payments&controller=invoices&do=view&id={$purchase->original_invoice?->id}'}" target="_blank">
                                     {expression="\IPS\support\Ticket::getPurchaseName($purchase)"}
                                 </a>

@@ -1,6 +1,6 @@
 <ips:template parameters="$ticket" />
 
-<div class="ipsBox ipsBox--padding i-margin-bottom_3">
+<div class="ipsBox ipsBox--padding i-margin-bottom_2">
     <div class="ipsSpanGrid">
         <div class="ipsSpanGrid__8">
             <div class="i-flex i-align-items_center i-gap_2">
@@ -28,24 +28,38 @@
 
     <hr class="ipsHr">
 
-    <div class="ipsSpanGrid i-margin-top_3 cNexusInvoiceView">
-        <div class="ipsSpanGrid__6">
-            <div class="ipsSpanGrid">
-                <div class="ipsSpanGrid__6 i-flex i-flex-direction_column i-gap_2">
-                    <div>
-                        <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_subject"}</div>
-                        <div class="i-color_soft">
-                            {$ticket->subject}
-                        </div>
-                    </div>
-                    <div>
-                        <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_updated_at"}</div>
-                        <div class="i-color_soft">
-                            {datetime="$ticket->updated_at"}
-                        </div>
-                    </div>
+    <div class="ipsSpanGrid">
+        <div class="ipsSpanGrid__6 i-flex i-flex-direction_column i-gap_2">
+            <div>
+                <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_subject"}</div>
+                <div class="i-color_soft">
+                    {$ticket->subject}
                 </div>
             </div>
+            <div>
+                <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_ticket"}</div>
+                <div class="i-color_soft">
+                    {$ticket->content|raw}
+                </div>
+            </div>
+            <div>
+                <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_updated_at"}</div>
+                <div class="i-color_soft">
+                    {datetime="$ticket->updated_at"}
+                </div>
+            </div>
+            {{if \IPS\Settings::i()->support_tickets_commerce_enable}}
+            {{if $ticket->getPurchases() && count($ticket->getPurchases())}}
+            <div>
+                <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_purchase_ids"}</div>
+                {{foreach $ticket->getPurchases() as $purchaseId => $purchase}}
+                <div class="i-color_contrast i-gap_2">
+                    {expression="\IPS\support\Ticket::getPurchaseName($purchase)"}
+                </div>
+                {{endforeach}}
+            </div>
+            {{endif}}
+            {{endif}}
         </div>
     </div>
 </div>
