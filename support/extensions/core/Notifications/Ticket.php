@@ -3,9 +3,9 @@
 namespace IPS\support\extensions\core\Notifications;
 
 use IPS\Extensions\NotificationsAbstract;
-use IPS\Member;
 use IPS\Member as MemberClass;
 use IPS\Notification\Inline;
+use IPS\support\Reply;
 use IPS\support\Ticket as TicketModel;
 
 use function defined;
@@ -47,91 +47,117 @@ class Ticket extends NotificationsAbstract
                 'default' => ['inline', 'push', 'email'],
                 'disabled' => [],
             ],
+            'support_ticket_assigned' => [
+                'adminOnly' => true,
+                'type' => 'standard',
+                'notificationTypes' => ['support_ticket_assigned'],
+                'title' => 'notifications__support_Ticket_ticket_assigned',
+                'showTitle' => true,
+                'description' => 'notifications__support_Ticket_ticket_assigned_desc',
+                'default' => ['inline', 'push', 'email'],
+                'disabled' => [],
+            ],
+            'support_ticket_assigned_reply' => [
+                'adminOnly' => true,
+                'type' => 'standard',
+                'notificationTypes' => ['support_ticket_assigned_reply'],
+                'title' => 'notifications__support_Ticket_ticket_assigned_reply',
+                'showTitle' => true,
+                'description' => 'notifications__support_Ticket_ticket_assigned_reply_desc',
+                'default' => ['inline', 'push', 'email'],
+                'disabled' => [],
+            ],
         ];
     }
 
     public function parse_support_ticket_submitted(Inline $notification, bool $htmlEscape = true): array
     {
-        if (! property_exists($notification, 'item')) {
-            return [];
-        }
-
         /** @var TicketModel $item */
         $item = $notification->item;
 
         return [
-            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_submitted'),
+            'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_submitted'),
             'url' => $item->url(),
             'content' => $item->content,
-            'author' => Member::load($item->member_id),
+            'author' => MemberClass::load($item->member_id),
         ];
     }
 
     public function parse_support_ticket_reply(Inline $notification, bool $htmlEscape = true): array
     {
-        if (! property_exists($notification, 'item')) {
-            return [];
-        }
-
-        /** @var TicketModel $item */
+        /** @var Reply $item */
         $item = $notification->item;
 
         return [
-            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_reply'),
+            'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_reply'),
             'url' => $item->url(),
             'content' => $item->content,
-            'author' => Member::load($item->member_id),
+            'author' => MemberClass::load($item->member_id),
         ];
     }
 
     public function parse_support_ticket_closed(Inline $notification, bool $htmlEscape = true): array
     {
-        if (! property_exists($notification, 'item')) {
-            return [];
-        }
-
         /** @var TicketModel $item */
         $item = $notification->item;
 
         return [
-            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_closed'),
+            'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_closed'),
             'url' => $item->url(),
             'content' => $item->content,
-            'author' => Member::load($item->member_id),
+            'author' => MemberClass::load($item->member_id),
         ];
     }
 
     public function parse_support_ticket_hold(Inline $notification, bool $htmlEscape = true): array
     {
-        if (! property_exists($notification, 'item')) {
-            return [];
-        }
-
         /** @var TicketModel $item */
         $item = $notification->item;
 
         return [
-            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_hold'),
+            'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_hold'),
             'url' => $item->url(),
             'content' => $item->content,
-            'author' => Member::load($item->member_id),
+            'author' => MemberClass::load($item->member_id),
         ];
     }
 
     public function parse_support_ticket_solved(Inline $notification, bool $htmlEscape = true): array
     {
-        if (! property_exists($notification, 'item')) {
-            return [];
-        }
-
         /** @var TicketModel $item */
         $item = $notification->item;
 
         return [
-            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_solved'),
+            'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_solved'),
             'url' => $item->url(),
             'content' => $item->content,
-            'author' => Member::load($item->member_id),
+            'author' => MemberClass::load($item->member_id),
+        ];
+    }
+
+    public function parse_support_ticket_assigned(Inline $notification, bool $htmlEscape = true): array
+    {
+        /** @var TicketModel $item */
+        $item = $notification->item;
+
+        return [
+            'title' => MemberClass::load($item->assigned_member_id)->language()->addToStack('support_tickets_notification_ticket_assigned'),
+            'url' => $item->adminUrl(),
+            'content' => $item->content,
+            'author' => MemberClass::loggedIn(),
+        ];
+    }
+
+    public function parse_support_ticket_assigned_reply(Inline $notification, bool $htmlEscape = true): array
+    {
+        /** @var TicketModel $item */
+        $item = $notification->item;
+
+        return [
+            'title' => MemberClass::load($item->assigned_member_id)->language()->addToStack('support_tickets_notification_ticket_assigned_reply'),
+            'url' => $item->adminUrl(),
+            'content' => $item->content,
+            'author' => MemberClass::load($item->member_id),
         ];
     }
 }

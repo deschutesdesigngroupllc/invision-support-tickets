@@ -5,6 +5,7 @@ namespace IPS\support\extensions\core\FrontNavigation;
 use IPS\core\FrontNavigation\FrontNavigationAbstract;
 use IPS\Dispatcher;
 use IPS\Http\Url;
+use IPS\Member;
 use IPS\Member as MemberClass;
 use IPS\support\Ticket as TicketModel;
 
@@ -26,6 +27,10 @@ class Ticket extends FrontNavigationAbstract
 
     public static function isEnabled(): bool
     {
+        if (! Member::loggedIn()->member_id) {
+            return false;
+        }
+
         return true;
     }
 

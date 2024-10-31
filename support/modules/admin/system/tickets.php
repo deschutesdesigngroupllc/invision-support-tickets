@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 use IPS\DateTime;
 use IPS\Db;
 use IPS\Dispatcher;
+use IPS\Helpers\Form;
 use IPS\Helpers\Table\Db as TableDb;
 use IPS\Http\Url;
 use IPS\Member;
@@ -204,6 +205,16 @@ class tickets extends Controller
                 ])->csrf(),
             ];
 
+            $buttons['assign'] = [
+                'icon' => 'user-plus',
+                'title' => 'support_tickets_assign',
+                'link' => $this->url->setQueryString([
+                    'do' => 'assign',
+                    'id' => data_get($row, 'support_tickets_id'),
+                ])->csrf(),
+                'data' => ['ipsDialog' => '', 'ipsDialog-size' => 'narrow', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('support_tickets_assign')],
+            ];
+
             $buttons['edit'] = [
                 'icon' => 'pencil',
                 'title' => 'edit',
@@ -307,5 +318,35 @@ class tickets extends Controller
             table: $table,
             ticket: $ticket
         );
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function assign(): void
+    {
+        if (! $id = Request::i()->id) {
+            throw new Exception('Please provide a ticket ID.');
+        }
+
+        try {
+            $ticket = Ticket::load($id);
+        } catch (\OutOfRangeException $exception) {
+            throw new Exception('The ticket you provided could not be found.');
+        }
+
+        $form = new Form(submitLang: 'support_tickets_assign');
+        $form->class = 'ipsForm--vertical';
+
+        $form->add(new Form\Member('support_tickets_assign_member', Member::loggedIn(), true));
+
+        if ($values = $form->values()) {
+            $ticket->assigned_member_id = data_get($values, 'support_tickets_assign_member')->member_id;
+            $ticket->save();
+
+            Output::i()->redirect(Url::internal('app=support&module=system&controller=tickets'), 'support_tickets_assign_member_success');
+        }
+
+        Output::i()->output = $form;
     }
 }

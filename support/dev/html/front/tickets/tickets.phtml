@@ -21,8 +21,8 @@
                         <a href='{url="app=support&module=tickets&controller=tickets&do=view&id={$ticket->id}" seoTemplate="view_support_ticket"}' class="ipsLinkPanel" aria-hidden="true"><span>View Details</span></a>
                         <div class="ipsData__content">
                             <div class="ipsData__main">
-                                <div class="i-flex i-align-items_center i-justify-content_space-between i-gap_3">
-                                    <div class="i-flex i-align-items_center i-flex_10 i-gap_2">
+                                <div class="ipsSpanGrid">
+                                    <div class="ipsSpanGrid__8 i-flex i-align-items_center i-flex_10 i-gap_2">
                                         <div class="i-basis_40 i-flex_00" title="Member Subscription" data-ipstooltip="">
                                             <div class="ipsThumb">
                                                 <i class="fa-solid fa-headset"></i>
@@ -30,7 +30,7 @@
                                         </div>
                                         <div class="i-flex i-flex-direction_column">
                                             <div class="i-flex i-align-items_center i-gap_1">
-                                                <div class="i-font-weight_bold i-color_white">{$ticket->subject}</div>
+                                                <div class="i-font-weight_bold i-color_contrast">{$ticket->subject}</div>
                                                 {badge="$ticket->id"}
                                             </div>
                                             <div class="i-font-size_-2 i-color_soft">Last Updated: {datetime="$ticket->updated_at"}</div>
@@ -42,16 +42,16 @@
                                             {{endif}}
                                         </div>
                                     </div>
-                                    <div class="i-flex i-align-items_center i-gap_1">
+                                    <div class="ipsSpanGrid__4 i-justify-content_end i-flex i-align-items_center i-gap_1">
                                         <a href='{url="app=support&module=tickets&controller=tickets&do=view&id={$ticket->id}" seoTemplate="view_support_ticket"}' class="ipsButton ipsButton--primary">{lang="support_tickets_view"}</a>
                                         {{if $ticket->canClose()}}
                                             <a href='{url="app=support&module=tickets&controller=tickets&do=close&id={$ticket->id}"}' class="ipsButton ipsButton--secondary">{lang="support_tickets_close"}</a>
                                         {{endif}}
                                         {{if $ticket->canSolve()}}
-                                            <a href='{url="app=support&module=tickets&controller=tickets&do=solve&id={$ticket->id}"}' class="ipsButton ipsButton--success">{lang="support_tickets_solve"}</a>
+                                            <a href='{url="app=support&module=tickets&controller=tickets&do=solve&id={$ticket->id}"}' class="ipsButton ipsButton--positive">{lang="support_tickets_solve"}</a>
                                         {{endif}}
                                         {{if $ticket->canReopen()}}
-                                            <a href='{url="app=support&module=tickets&controller=tickets&do=reopen&id={$ticket->id}"}' class="ipsButton ipsButton--secondary">{lang="support_tickets_reopen"}</a>
+                                            <a href='{url="app=support&module=tickets&controller=tickets&do=reopen&id={$ticket->id}"}' class="ipsButton ipsButton--soft">{lang="support_tickets_reopen"}</a>
                                         {{endif}}
                                         <a href='{url="app=support&module=tickets&controller=tickets&do=delete&id={$ticket->id}"}' class="ipsButton ipsButton--icon" title="Delete" data-ipsTooltip><i class="fa-solid fa-times-circle"></i></a>
                                     </div>

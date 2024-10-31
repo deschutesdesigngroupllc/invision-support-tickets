@@ -6,6 +6,7 @@ use Exception;
 use IPS\Application;
 use IPS\DateTime;
 use IPS\Helpers\Form;
+use IPS\Http\Url;
 use IPS\Member;
 use IPS\Node\Model;
 use IPS\Notification;
@@ -145,10 +146,24 @@ class Reply extends Model
 
         parent::save();
 
-        if ($new) {
+        if ($new && $ticket->member_id !== $this->member_id) {
             $notification = new Notification(Application::load('support'), 'support_ticket_reply', $this);
             $notification->recipients->attach(Member::load($ticket->member_id));
             $notification->send();
+
+            if (filled($ticket->assigned_member_id) && $this->member_id !== $ticket->assigned_member_id) {
+                $notification = new Notification(Application::load('support'), 'support_ticket_assigned_reply', $ticket);
+                $notification->recipients->attach(Member::load($ticket->assigned_member_id));
+                $notification->send();
+            }
         }
+    }
+
+    public function url(): Url|string|null
+    {
+        /** @var Ticket $ticket */
+        $ticket = $this->parent();
+
+        return Url::internal("app=support&module=tickets&controller=tickets&do=view&id=$ticket->id", 'front', 'view_support_ticket');
     }
 }

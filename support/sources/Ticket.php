@@ -10,7 +10,6 @@ use IPS\Helpers\Form;
 use IPS\Http\Url;
 use IPS\Member;
 use IPS\Node\Model;
-use IPS\Node\Permissions;
 use IPS\Notification;
 use IPS\support\sources\Enums\TicketStatus;
 use IPS\Theme;
@@ -28,7 +27,7 @@ use IPS\Theme;
  * @property string $created_at
  * @property string $updated_at
  */
-class Ticket extends Model implements Permissions
+class Ticket extends Model
 {
     protected static array $multitons = [];
 
@@ -47,16 +46,6 @@ class Ticket extends Model implements Permissions
     public static string $databaseColumnId = 'id';
 
     public static string $databasePrefix = 'support_tickets_';
-
-    public static ?string $permApp = 'support';
-
-    public static ?string $permType = 'tickets';
-
-    public static string $permissionLangPrefix = 'support_tickets_';
-
-    public static array $permissionMap = [
-        'view' => 'view',
-    ];
 
     protected function get__title(): string
     {
@@ -158,26 +147,32 @@ class Ticket extends Model implements Permissions
             $notification->recipients->attach(Member::load($this->member_id));
             $notification->send();
         }
+
+        if (array_key_exists('assigned_member_id', $changes) && filled(data_get($changes, 'assigned_member_id'))) {
+            $notification = new Notification(Application::load('support'), 'support_ticket_assigned', $this);
+            $notification->recipients->attach(Member::load($this->assigned_member_id));
+            $notification->send();
+        }
     }
 
-    public static function newUrl(): Url|Url\Internal
+    public static function newUrl(): Url|string|null
     {
-        return Url::internal('app=support&module=tickets&controller=tickets', null, 'support_tickets')->setQueryString([
-            'do' => 'new',
-        ]);
+        return Url::internal('app=support&module=tickets&controller=tickets&do=new', 'front', 'create_support_ticket');
     }
 
-    public static function viewUrl(): Url|Url\Internal
+    public static function viewUrl(): Url|string|null
     {
-        return Url::internal('app=support&module=tickets&controller=tickets', null, 'support_tickets');
+        return Url::internal('app=support&module=tickets&controller=tickets', 'front', 'support_tickets');
+    }
+
+    public function adminUrl(): Url|string|null
+    {
+        return Url::internal("app=support&module=system&controller=tickets&do=view&id=$this->id", 'admin')->csrf();
     }
 
     public function url(): Url|string|null
     {
-        return Url::internal('app=support&module=tickets&controller=tickets', null, 'view_support_ticket')->setQueryString([
-            'do' => 'view',
-            'id' => $this->id,
-        ]);
+        return Url::internal("app=support&module=tickets&controller=tickets&do=view&id=$this->id", 'front', 'view_support_ticket');
     }
 
     public function canClose(): bool
