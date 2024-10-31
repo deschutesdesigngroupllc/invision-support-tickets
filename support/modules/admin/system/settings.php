@@ -2,8 +2,15 @@
 
 namespace IPS\support\modules\admin\system;
 
+use DomainException;
 use IPS\Dispatcher;
 use IPS\Dispatcher\Controller;
+use IPS\Helpers\Form;
+use IPS\Helpers\Form\Text;
+use IPS\Member;
+use IPS\Output;
+use IPS\Settings as IPSSettings;
+use IPS\support\License;
 
 use function defined;
 
@@ -23,5 +30,53 @@ class settings extends Controller
         parent::execute();
     }
 
-    protected function manage(): void {}
+    protected function manage(): void
+    {
+        $form = new Form;
+
+        $form->addTab('support_tickets_settings_license_tab');
+        $form->add(new Form\Text('support_tickets_license_key', IPSSettings::i()->support_tickets_license_key ?: null, true, [], function ($value) {
+            if ($value === IPSSettings::i()->support_tickets_license_key) {
+                return;
+            }
+
+            $result = License::i()->activate($value);
+
+            if (! $result->successful()) {
+                throw new DomainException('The license key you provided is not valid.');
+            }
+
+            $data = $result->json();
+
+            IPSSettings::i()->changeValues([
+                'discord_license_instance_id' => data_get($data, 'instance.id'),
+            ]);
+        }));
+
+        $form->addTab('support_tickets_settings_mail_tab');
+        $form->add(new Form\Radio('support_tickets_mailers', null, false, [
+            'options' => [
+                'sendgrid' => 'Sendgrid',
+            ],
+            'descriptions' => [
+                'sendgrid' => 'sendgrid_desc',
+            ],
+            'toggles' => [
+                'sendgrid' => ['support_mailers_sendgrid_apikey'],
+            ],
+        ]));
+
+        $form->add(new Text('support_tickets_mailers_sendgrid_apikey', IPSSettings::i()->support_tickets_mailers_sendgrid_apikey, false, [], null, null, null, 'support_mailers_sendgrid_apikey'));
+
+        $form->addTab('support_tickets_settings_config_tab');
+        $form->addHeader('support_tickets_commerce');
+        $form->add(new Form\YesNo('support_tickets_commerce_enable', IPSSettings::i()->support_tickets_commerce_enable, false));
+
+        if ($values = $form->values()) {
+            $form->saveAsSettings($values);
+        }
+
+        Output::i()->title = Member::loggedIn()->language()->addToStack('support_tickets_settings');
+        Output::i()->output = $form;
+    }
 }

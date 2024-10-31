@@ -7,8 +7,10 @@ use Exception;
 use IPS\Dispatcher\Controller;
 use IPS\Helpers\Form;
 use IPS\Member;
+use IPS\nexus\Purchase;
 use IPS\Output;
 use IPS\Request;
+use IPS\Settings;
 use IPS\support\Priority;
 use IPS\support\Severity;
 use IPS\support\sources\Enums\TicketStatus;
@@ -45,16 +47,26 @@ class tickets extends Controller
     {
         $form = new Form(submitLang: 'submit');
 
-        $form->add(new Form\Text('support_tickets_subject', $this->subject ?? '', true));
-        $form->add(new Form\Editor('support_tickets_content', $this->content ?? '', true, [
+        $form->add(new Form\Text('support_tickets_subject', null, true));
+
+        if (Settings::i()->support_tickets_commerce_enable) {
+            $form->add(new Form\Select('support_tickets_purchase_ids', null, false, [
+                'multiple' => true,
+                'options' => collect(Purchase::loadByOwner(Member::loggedIn()))->sort(fn (Purchase $purchase) => $purchase->start)->mapWithKeys(function (Purchase $purchase) {
+                    return [$purchase->id => Ticket::getPurchaseName($purchase)];
+                })->toArray(),
+            ]));
+        }
+
+        $form->add(new Form\Editor('support_tickets_content', null, true, [
             'app' => 'support',
             'key' => 'Ticket',
             'autoSaveKey' => 'support_ticket',
         ]));
-        $form->add(new Form\Node('support_tickets_priority', $this->priority ?? null, true, [
+        $form->add(new Form\Node('support_tickets_priority', null, true, [
             'class' => Priority::class,
         ]));
-        $form->add(new Form\Node('support_tickets_severity', $this->severity ?? null, true, [
+        $form->add(new Form\Node('support_tickets_severity', null, true, [
             'class' => Severity::class,
         ]));
 

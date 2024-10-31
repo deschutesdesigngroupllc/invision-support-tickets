@@ -13,10 +13,10 @@ use IPS\Notification;
 use IPS\support\sources\Enums\TicketStatus;
 
 /**
- * @property-read string $id;
- * @property int $member_id;
- * @property int $ticket_id;
- * @property string $content;
+ * @property-read string $id
+ * @property int $member_id
+ * @property int $ticket_id
+ * @property string $content
  * @property string $created_at
  * @property string $updated_at
  */

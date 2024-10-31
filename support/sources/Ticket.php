@@ -9,21 +9,24 @@ use IPS\DateTime;
 use IPS\Helpers\Form;
 use IPS\Http\Url;
 use IPS\Member;
+use IPS\nexus\Purchase;
 use IPS\Node\Model;
 use IPS\Notification;
+use IPS\Settings;
 use IPS\support\sources\Enums\TicketStatus;
 use IPS\Theme;
 
 /**
- * @property-read string $id;
- * @property int $member_id;
- * @property int $assigned_member_id;
- * @property string $subject;
- * @property string $content;
- * @property string $notes;
- * @property string $status,
+ * @property-read string $id
+ * @property int $member_id
+ * @property int $assigned_member_id
+ * @property string $subject
+ * @property string $content
+ * @property string $notes
+ * @property string $status
  * @property string $priority
  * @property string $severity
+ * @property string $purchase_ids
  * @property string $created_at
  * @property string $updated_at
  */
@@ -59,6 +62,20 @@ class Ticket extends Model
 
         $form->addTab('support_ticket');
         $form->add(new Form\Text('support_tickets_subject', $this->subject ?? '', true));
+
+        $purchases = collect(Purchase::loadByOwner($this->member_id));
+
+        if (Settings::i()->support_tickets_commerce_enable && filled($purchases) && filled($this->member_id)) {
+            $form->add(new Form\Select('support_tickets_purchase_ids', $this->purchase_ids ? json_decode($this->purchase_ids, true) : -1, false, [
+                'unlimited' => -1,
+                'unlimitedLang' => 'support_tickets_purchase_ids_none',
+                'multiple' => true,
+                'options' => $purchases->sort(fn (Purchase $purchase) => $purchase->start)->mapWithKeys(function (Purchase $purchase) {
+                    return [$purchase->id => Ticket::getPurchaseName($purchase)];
+                })->toArray(),
+            ]));
+        }
+
         $form->add(new Form\Editor('support_tickets_content', $this->content ?? '', true, [
             'app' => 'support',
             'key' => 'Ticket',
@@ -104,6 +121,15 @@ class Ticket extends Model
         $assigned = data_get($values, 'support_tickets_assigned_member_id');
         if (filled($assigned) && $assigned instanceof Member) {
             data_set($values, 'support_tickets_assigned_member_id', $assigned->member_id);
+        }
+
+        $purchaseIds = data_get($values, 'support_tickets_purchase_ids');
+        if (array_key_exists('support_tickets_purchase_ids', $values)) {
+            if ($purchaseIds === -1) {
+                data_set($values, 'support_tickets_purchase_ids', null);
+            } else {
+                data_set($values, 'support_tickets_purchase_ids', json_encode($purchaseIds));
+            }
         }
 
         return parent::formatFormValues($values);
@@ -225,6 +251,36 @@ class Ticket extends Model
         $this->save();
 
         return $this;
+    }
+
+    public function getPurchases(): array
+    {
+        return collect(json_decode($this->purchase_ids, true) ?? [])->mapWithKeys(function ($id) {
+            try {
+                $purchase = Purchase::load($id);
+            } catch (\OutOfRangeException $exception) {
+                return [];
+            }
+
+            return [$id => $purchase];
+        })->toArray();
+    }
+
+    public static function getPurchaseName(string|int|Purchase $id): string
+    {
+        try {
+            $purchase = $id instanceof Purchase
+                ? $id
+                : Purchase::load($id);
+        } catch (\OutOfRangeException $exception) {
+            return '-';
+        }
+
+        $date = $purchase->start?->format('m/d/Y') ?? 'No Start Date';
+        $expires = $purchase->expire?->format('m/d/Y') ?? 'Does Not Expire';
+        $name = $purchase->name;
+
+        return "$name - Purchased: $date - Expires: $expires";
     }
 
     /**

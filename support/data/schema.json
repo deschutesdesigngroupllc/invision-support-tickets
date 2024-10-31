@@ -133,6 +133,18 @@
                 "comment": "",
                 "unsigned": false,
                 "auto_increment": false
+            },
+            "support_tickets_purchase_ids": {
+                "name": "support_tickets_purchase_ids",
+                "type": "VARCHAR",
+                "length": 255,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
             }
         },
         "indexes": {
