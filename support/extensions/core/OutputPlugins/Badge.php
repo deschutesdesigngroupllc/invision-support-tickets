@@ -23,7 +23,8 @@ class Badge extends OutputPluginsAbstract
         match (true) {
             isset($options['priority']) => $return['return'] = '$val->getPriorityBadge()',
             isset($options['severity']) => $return['return'] = '$val->getSeverityBadge()',
-            default => $return['return'] = '$val->getStatusBadge("front")'
+            isset($options['front']) => $return['return'] = '$val->getStatusBadge("front")',
+            default => $return['return'] = '$val->getStatusBadge()'
         };
 
         return $return;

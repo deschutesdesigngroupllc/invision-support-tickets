@@ -201,6 +201,16 @@ class Ticket extends Model
         return Url::internal("app=support&module=tickets&controller=tickets&do=view&id=$this->id", 'front', 'view_support_ticket');
     }
 
+    public function canReply(): bool
+    {
+        return in_array(TicketStatus::from($this->status), [
+            TicketStatus::NEW,
+            TicketStatus::OPEN,
+            TicketStatus::PENDING,
+            TicketStatus::ON_HOLD,
+        ]);
+    }
+
     public function canClose(): bool
     {
         return in_array(TicketStatus::from($this->status), [
@@ -334,6 +344,6 @@ class Ticket extends Model
 
     public function latestReply(): ?Reply
     {
-        return collect($this->children())->first();
+        return collect($this->children())->last();
     }
 }

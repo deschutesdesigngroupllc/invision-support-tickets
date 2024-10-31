@@ -1,0 +1,95 @@
+<ips:template parameters="$ticket" />
+
+<div class="ipsBox ipsBox--padding i-margin-bottom_3">
+    <div class="ipsSpanGrid">
+        <div class="ipsSpanGrid__8">
+            <div class="i-flex i-align-items_center i-gap_2">
+                <h1 class="ipsTitle ipsTitle--h2">{lang="support_ticket"}</h1>
+                {badge="$ticket" front="true"}
+            </div>
+            <p class="i-color_soft">Support ticket opened {datetime="$ticket->created_at"}</p>
+        </div>
+        <div class="ipsSpanGrid__4 i-justify-content_end i-flex i-align-items_center i-gap_1">
+            {{if $ticket->canReply()}}
+                <a href='{url="app=support&module=tickets&controller=tickets&do=reply&id={$ticket->id}"}' class="ipsButton ipsButton--primary" data-ipsDialog data-ipsDialog-title="{lang="support_ticket_reply"}">{lang="support_ticket_reply"}</a>
+            {{endif}}
+            {{if $ticket->canClose()}}
+                <a href='{url="app=support&module=tickets&controller=tickets&do=close&id={$ticket->id}"}' class="ipsButton ipsButton--secondary">{lang="support_tickets_close"}</a>
+            {{endif}}
+            {{if $ticket->canSolve()}}
+                <a href='{url="app=support&module=tickets&controller=tickets&do=solve&id={$ticket->id}"}' class="ipsButton ipsButton--positive">{lang="support_tickets_solve"}</a>
+            {{endif}}
+            {{if $ticket->canReopen()}}
+                <a href='{url="app=support&module=tickets&controller=tickets&do=reopen&id={$ticket->id}"}' class="ipsButton ipsButton--soft">{lang="support_tickets_reopen"}</a>
+            {{endif}}
+                <a href='{url="app=support&module=tickets&controller=tickets&do=delete&id={$ticket->id}"}' class="ipsButton ipsButton--icon" title="Delete" data-ipsTooltip><i class="fa-solid fa-times-circle"></i></a>
+        </div>
+    </div>
+
+    <hr class="ipsHr">
+
+    <div class="ipsSpanGrid i-margin-top_3 cNexusInvoiceView">
+        <div class="ipsSpanGrid__6">
+            <div class="ipsSpanGrid">
+                <div class="ipsSpanGrid__6 i-flex i-flex-direction_column i-gap_2">
+                    <div>
+                        <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_subject"}</div>
+                        <div class="i-color_soft">
+                            {$ticket->subject}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_updated_at"}</div>
+                        <div class="i-color_soft">
+                            {datetime="$ticket->updated_at"}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="ipsBlockSpacer">
+    <div class="ipsEntries ipsPull ipsEntries--topic">
+        {{foreach array_reverse($ticket->children()) as $id => $reply}}
+            <article class="ipsEntry ipsEntry--post">
+                <aside class="ipsEntry__author-column" style="border-right: 1px solid var(--i-background_3)">
+                    <div data-ips-hook="postUserPhoto" class='ipsAvatarStack'>
+                        {template="userPhoto" app="core" group="global" params="$reply->author(), 'fluid'"}
+                    </div>
+                    <h3 data-ips-hook="postUsername" class='ipsEntry__username'>
+                        {template="userLink" group="global" app="core" params="$reply->author()"}
+                    </h3>
+                </aside>
+                <aside data-ips-hook="topicAuthorColumn" class='ipsEntry__header'>
+                    <div class='ipsEntry__header-align'>
+                        <div class='ipsPhotoPanel'>
+                            <div class='ipsAvatarStack' data-ips-hook="postUserPhoto">
+                                {template="userPhoto" app="core" group="global" params="$reply->author(), 'fluid'"}
+                            </div>
+                            <div class='ipsPhotoPanel__text'>
+                                <h3 data-ips-hook="postUsername" class='ipsEntry__username'>
+                                    {template="userLink" group="global" app="core" params="$reply->author(), null, false"}
+                                </h3>
+                                <p class='ipsPhotoPanel__secondary'>
+                                    {datetime="$reply->created_at" short="true"} ago
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                <div class="ipsSpanGrid__10 ipsEntry__content">
+                    <div class="ipsEntry__post">
+                        <div class="ipsEntry__meta">
+                            {datetime="$reply->created_at"}
+                        </div>
+                        <div class="ipsRichText ipsRichText--user">
+                            {$reply->content|raw}
+                        </div>
+                    </div>
+                </div>
+            </article>
+        {{endforeach}}
+    </div>
+</div>

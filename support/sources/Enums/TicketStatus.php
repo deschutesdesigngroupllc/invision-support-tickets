@@ -18,7 +18,7 @@ enum TicketStatus: string
         $label = match (true) {
             $location === 'front' => function () {
                 return match ($this) {
-                    TicketStatus::NEW => 'Open',
+                    TicketStatus::NEW, TicketStatus::OPEN => 'Awaiting Reply From Support',
                     TicketStatus::PENDING => 'Awaiting Reply',
                     default => Str::of($this->value)
                         ->replace('_', ' ')

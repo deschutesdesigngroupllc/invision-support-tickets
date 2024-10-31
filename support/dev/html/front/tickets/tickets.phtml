@@ -7,7 +7,7 @@
                 <h1 class="ipsPageHeader__title">{lang="support_tickets"}</h1>
                 <p class="ipsPageHeader__desc">{lang="support_tickets_desc"}</p>
             </div>
-            <a href='{url="app=support&module=tickets&controller=tickets&do=new" seoTemplate="create_support_ticket"}' class="ipsButton ipsButton--primary"><i class="fa-regular fa-pen-to-square"></i><span>{lang="support_tickets_new"}</span></a>
+            <a href='{url="app=support&module=tickets&controller=tickets&do=new" seoTemplate="create_support_ticket"}' class="ipsButton ipsButton--primary">{lang="support_tickets_new"}</span></a>
         </div>
     </header>
 </div>
@@ -31,7 +31,7 @@
                                         <div class="i-flex i-flex-direction_column">
                                             <div class="i-flex i-align-items_center i-gap_1">
                                                 <div class="i-font-weight_bold i-color_contrast">{$ticket->subject}</div>
-                                                {badge="$ticket->id"}
+                                                {badge="$ticket->id" front="true"}
                                             </div>
                                             <div class="i-font-size_-2 i-color_soft">Last Updated: {datetime="$ticket->updated_at"}</div>
                                             {{if $reply = $ticket->latestReply()}}

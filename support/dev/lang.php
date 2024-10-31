@@ -92,6 +92,7 @@ $lang = [
     'support_tickets_reopen_confirm' => 'Are you sure you want to re-open this support ticket?',
     'support_tickets_reopen_confirm_desc' => 'Please confirm that you wish to re-open this support ticket.',
     'support_tickets_delete_success' => 'The support ticket has been successfully deleted.',
+    'support_tickets_reply_success' => 'Your support ticket reply has been successfully sent.',
 
     'support_tickets_assign' => 'Assign',
     'support_tickets_assign_member' => 'Member',

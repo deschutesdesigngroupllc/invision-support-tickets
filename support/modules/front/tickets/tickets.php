@@ -14,6 +14,7 @@ use IPS\Request;
 use IPS\Settings;
 use IPS\support\License;
 use IPS\support\Priority;
+use IPS\support\Reply;
 use IPS\support\Severity;
 use IPS\support\sources\Enums\TicketStatus;
 use IPS\support\Ticket;
@@ -52,6 +53,69 @@ class tickets extends Controller
         Output::i()->output = Theme::i()->getTemplate('tickets', 'support', 'front')->tickets(
             tickets: array_reverse($tickets)
         );
+    }
+
+    /**
+     * @throws \IPS\Api\Exception
+     * @throws ErrorException
+     */
+    public function view(): void
+    {
+        if (! $id = Request::i()->id) {
+            Output::i()->error('test', 404);
+        }
+
+        try {
+            $ticket = Ticket::load($id);
+        } catch (\OutOfRangeException $e) {
+            Output::i()->error('test', 404);
+        }
+
+        Output::i()->breadcrumb[] = [$ticket->url(), Member::loggedIn()->language()->addToStack('support_ticket')];
+        Output::i()->title = Member::loggedIn()->language()->addToStack('support_ticket');
+        Output::i()->output = Theme::i()->getTemplate('tickets', 'support', 'front')->ticket(
+            ticket: $ticket
+        );
+    }
+
+    /**
+     * @throws \IPS\Api\Exception
+     * @throws Exception
+     */
+    public function reply(): void
+    {
+        if (! $id = Request::i()->id) {
+            Output::i()->error('test', 404);
+        }
+
+        try {
+            $ticket = Ticket::load($id);
+        } catch (\OutOfRangeException $e) {
+            Output::i()->error('test', 404);
+        }
+
+        $form = new Form(submitLang: 'submit');
+        $form->class = 'ipsForm--vertical';
+
+        $form->add(new Form\Editor('support_tickets_replies_content', null, true, [
+            'app' => 'support',
+            'key' => 'Reply',
+        ]));
+
+        if ($values = $form->values()) {
+            $ticket->status = TicketStatus::OPEN->value;
+            $ticket->save();
+
+            $reply = new Reply;
+            $reply->ticket_id = $ticket->id;
+            $reply->content = data_get($values, 'support_tickets_replies_content');
+            $reply->save();
+
+            Output::i()->redirect($ticket->url(), 'support_tickets_reply_success');
+        }
+
+        Output::i()->title = Member::loggedIn()->language()->addToStack('support_tickets_reply');
+        Output::i()->output = $form;
     }
 
     /**
