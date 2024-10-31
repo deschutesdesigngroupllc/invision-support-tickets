@@ -1,0 +1,137 @@
+<?php
+
+namespace IPS\support\extensions\core\Notifications;
+
+use IPS\Extensions\NotificationsAbstract;
+use IPS\Member;
+use IPS\Member as MemberClass;
+use IPS\Notification\Inline;
+use IPS\support\Ticket as TicketModel;
+
+use function defined;
+
+if (! defined('\IPS\SUITE_UNIQUE_KEY')) {
+    header(($_SERVER['SERVER_PROTOCOL'] ?? 'HTTP/1.0').' 403 Forbidden');
+    exit;
+}
+
+class Ticket extends NotificationsAbstract
+{
+    public static function configurationOptions(?MemberClass $member = null): array
+    {
+        return [
+            'support_ticket_submitted' => [
+                'type' => 'standard',
+                'notificationTypes' => ['support_ticket_submitted'],
+                'title' => 'notifications__support_Ticket_ticket_submitted',
+                'showTitle' => true,
+                'description' => 'notifications__support_Ticket_ticket_submitted_desc',
+                'default' => ['inline', 'push', 'email'],
+                'disabled' => [],
+            ],
+            'support_ticket_reply' => [
+                'type' => 'standard',
+                'notificationTypes' => ['support_ticket_reply'],
+                'title' => 'notifications__support_Ticket_ticket_reply',
+                'showTitle' => true,
+                'description' => 'notifications__support_Ticket_ticket_reply_desc',
+                'default' => ['inline', 'push', 'email'],
+                'disabled' => [],
+            ],
+            'support_ticket_solved' => [
+                'type' => 'standard',
+                'notificationTypes' => ['support_ticket_solved', 'support_ticket_closed', 'support_ticket_hold'],
+                'title' => 'notifications__support_Ticket_ticket_solved',
+                'showTitle' => true,
+                'description' => 'notifications__support_Ticket_ticket_solved_desc',
+                'default' => ['inline', 'push', 'email'],
+                'disabled' => [],
+            ],
+        ];
+    }
+
+    public function parse_support_ticket_submitted(Inline $notification, bool $htmlEscape = true): array
+    {
+        if (! property_exists($notification, 'item')) {
+            return [];
+        }
+
+        /** @var TicketModel $item */
+        $item = $notification->item;
+
+        return [
+            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_submitted'),
+            'url' => $item->url(),
+            'content' => $item->content,
+            'author' => Member::load($item->member_id),
+        ];
+    }
+
+    public function parse_support_ticket_reply(Inline $notification, bool $htmlEscape = true): array
+    {
+        if (! property_exists($notification, 'item')) {
+            return [];
+        }
+
+        /** @var TicketModel $item */
+        $item = $notification->item;
+
+        return [
+            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_reply'),
+            'url' => $item->url(),
+            'content' => $item->content,
+            'author' => Member::load($item->member_id),
+        ];
+    }
+
+    public function parse_support_ticket_closed(Inline $notification, bool $htmlEscape = true): array
+    {
+        if (! property_exists($notification, 'item')) {
+            return [];
+        }
+
+        /** @var TicketModel $item */
+        $item = $notification->item;
+
+        return [
+            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_closed'),
+            'url' => $item->url(),
+            'content' => $item->content,
+            'author' => Member::load($item->member_id),
+        ];
+    }
+
+    public function parse_support_ticket_hold(Inline $notification, bool $htmlEscape = true): array
+    {
+        if (! property_exists($notification, 'item')) {
+            return [];
+        }
+
+        /** @var TicketModel $item */
+        $item = $notification->item;
+
+        return [
+            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_hold'),
+            'url' => $item->url(),
+            'content' => $item->content,
+            'author' => Member::load($item->member_id),
+        ];
+    }
+
+    public function parse_support_ticket_solved(Inline $notification, bool $htmlEscape = true): array
+    {
+        if (! property_exists($notification, 'item')) {
+            return [];
+        }
+
+        /** @var TicketModel $item */
+        $item = $notification->item;
+
+        return [
+            'title' => Member::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_solved'),
+            'url' => $item->url(),
+            'content' => $item->content,
+            'author' => Member::load($item->member_id),
+        ];
+    }
+}

@@ -2,13 +2,18 @@
 
 namespace IPS\support;
 
+use ErrorException;
 use Illuminate\Support\Str;
+use IPS\Application;
 use IPS\DateTime;
 use IPS\Helpers\Form;
+use IPS\Http\Url;
 use IPS\Member;
 use IPS\Node\Model;
 use IPS\Node\Permissions;
+use IPS\Notification;
 use IPS\support\sources\Enums\TicketStatus;
+use IPS\Theme;
 
 /**
  * @property-read string $id;
@@ -27,6 +32,8 @@ class Ticket extends Model implements Permissions
 {
     protected static array $multitons = [];
 
+    public static ?array $ownerTypes = ['member' => 'member_id'];
+
     public static string $nodeTitle = 'support_tickets';
 
     public static ?string $subnodeClass = Reply::class;
@@ -35,7 +42,7 @@ class Ticket extends Model implements Permissions
 
     public static ?string $databaseTable = 'support_tickets';
 
-    public static ?string $databaseColumnOrder = 'created_at';
+    public static ?string $databaseColumnOrder = 'updated_at';
 
     public static string $databaseColumnId = 'id';
 
@@ -115,13 +122,167 @@ class Ticket extends Model implements Permissions
 
     public function save(): void
     {
-        if ($this->_new) {
+        $new = $this->_new;
+
+        if ($new) {
             $this->created_at = DateTime::create()->getTimestamp();
+            $this->member_id = Member::loggedIn()->member_id;
         }
 
-        $this->member_id = Member::loggedIn()->member_id;
         $this->updated_at = DateTime::create()->getTimestamp();
 
+        $changes = $this->changed;
+
         parent::save();
+
+        if ($new) {
+            $notification = new Notification(Application::load('support'), 'support_ticket_submitted', $this);
+            $notification->recipients->attach(Member::load($this->member_id));
+            $notification->send();
+        }
+
+        if (data_get($changes, 'status') === TicketStatus::CLOSED->value) {
+            $notification = new Notification(Application::load('support'), 'support_ticket_closed', $this);
+            $notification->recipients->attach(Member::load($this->member_id));
+            $notification->send();
+        }
+
+        if (data_get($changes, 'status') === TicketStatus::SOLVED->value) {
+            $notification = new Notification(Application::load('support'), 'support_ticket_solved', $this);
+            $notification->recipients->attach(Member::load($this->member_id));
+            $notification->send();
+        }
+
+        if (data_get($changes, 'status') === TicketStatus::ON_HOLD->value) {
+            $notification = new Notification(Application::load('support'), 'support_ticket_hold', $this);
+            $notification->recipients->attach(Member::load($this->member_id));
+            $notification->send();
+        }
+    }
+
+    public static function newUrl(): Url|Url\Internal
+    {
+        return Url::internal('app=support&module=tickets&controller=tickets', null, 'support_tickets')->setQueryString([
+            'do' => 'new',
+        ]);
+    }
+
+    public static function viewUrl(): Url|Url\Internal
+    {
+        return Url::internal('app=support&module=tickets&controller=tickets', null, 'support_tickets');
+    }
+
+    public function url(): Url|string|null
+    {
+        return Url::internal('app=support&module=tickets&controller=tickets', null, 'view_support_ticket')->setQueryString([
+            'do' => 'view',
+            'id' => $this->id,
+        ]);
+    }
+
+    public function canClose(): bool
+    {
+        return in_array(TicketStatus::from($this->status), [
+            TicketStatus::NEW,
+            TicketStatus::OPEN,
+            TicketStatus::PENDING,
+            TicketStatus::ON_HOLD,
+        ]);
+    }
+
+    public function canReopen(): bool
+    {
+        return in_array(TicketStatus::from($this->status), [
+            TicketStatus::CLOSED,
+            TicketStatus::SOLVED,
+        ]);
+    }
+
+    public function canSolve(): bool
+    {
+        return in_array(TicketStatus::from($this->status), [
+            TicketStatus::NEW,
+            TicketStatus::OPEN,
+            TicketStatus::PENDING,
+            TicketStatus::ON_HOLD,
+        ]);
+    }
+
+    public function close(): static
+    {
+        $this->status = TicketStatus::CLOSED->value;
+        $this->save();
+
+        return $this;
+    }
+
+    public function solve(): static
+    {
+        $this->status = TicketStatus::SOLVED->value;
+        $this->save();
+
+        return $this;
+    }
+
+    public function reopen(): static
+    {
+        $this->status = TicketStatus::PENDING->value;
+        $this->save();
+
+        return $this;
+    }
+
+    /**
+     * @throws ErrorException
+     */
+    public function getStatusBadge($location = 'admin'): string
+    {
+        $status = TicketStatus::from($this->status);
+
+        return Theme::i()->getTemplate('global', 'support', 'global')->ticketBadge(
+            badgeType: $status->getBadge(),
+            name: $status->getLabel($location)
+        );
+    }
+
+    /**
+     * @throws ErrorException
+     */
+    public function getPriorityBadge(): string
+    {
+        try {
+            $priority = Priority::load($this->priority);
+        } catch (\OutOfRangeException $exception) {
+            return '-';
+        }
+
+        return Theme::i()->getTemplate('global', 'support', 'global')->ticketBadge(
+            badgeType: null,
+            name: $priority->priority,
+            style: "background-color: $priority->color; color: #ffffff"
+        );
+    }
+
+    /**
+     * @throws ErrorException
+     */
+    public function getSeverityBadge(): string
+    {
+        try {
+            $severity = Severity::load($this->severity);
+        } catch (\OutOfRangeException $exception) {
+            return '-';
+        }
+
+        return Theme::i()->getTemplate('global', 'support', 'global')->ticketBadge(
+            badgeType: null,
+            name: $severity->severity,
+            style: "background-color: $severity->color; color: #ffffff"
+        );
+    }
+
+    public function latestReply(): ?Reply
+    {
+        return collect($this->children())->first();
     }
 }

@@ -13,12 +13,28 @@ enum TicketStatus: string
     case SOLVED = 'solved';
     case CLOSED = 'closed';
 
-    public function getLabel(): string
+    public function getLabel($location = 'admin'): string
     {
-        return Str::of($this->value)
-            ->replace('_', ' ')
-            ->title()
-            ->toString();
+        $label = match (true) {
+            $location === 'front' => function () {
+                return match ($this) {
+                    TicketStatus::NEW => 'Open',
+                    TicketStatus::PENDING => 'Awaiting Reply',
+                    default => Str::of($this->value)
+                        ->replace('_', ' ')
+                        ->title()
+                        ->toString()
+                };
+            },
+            default => function () {
+                return Str::of($this->value)
+                    ->replace('_', ' ')
+                    ->title()
+                    ->toString();
+            }
+        };
+
+        return value($label);
     }
 
     public function getBadge(): string

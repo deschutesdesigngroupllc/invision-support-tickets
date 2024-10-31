@@ -1,4 +1,5 @@
-<ips:template parameters="$badgeType=null, $name, $size='', $icon=null, $additionalClasses=array(), $style=null" />
-<div class='ipsBadge {{if $size}}ipsBadge--{$size}{{endif}} {{if $badgeType}}{$badgeType}{{endif}} {{foreach $additionalClasses as $class}}{$class} {{endforeach}}' title='{$name}' data-ipsTooltip {{if $style}}style="{$style}"{{endif}}>
-    {{if $icon}}<i class="fa {$icon}"></i> {{endif}}{$name}
+<ips:template parameters="$name, $badgeType=null, $style=null" />
+
+<div class='ipsBadge {{if $badgeType}}{$badgeType}{{endif}}' title='{$name}' data-ipsTooltip {{if $style}}style="{$style}"{{endif}}>
+    {$name}
 </div>

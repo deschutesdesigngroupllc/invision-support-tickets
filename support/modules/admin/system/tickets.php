@@ -100,51 +100,44 @@ class tickets extends Controller
 
                 return Member::load($value)->link();
             },
-            'support_tickets_status' => function ($value) {
-                if (is_null($value)) {
-                    return '-';
-                }
-
-                $status = TicketStatus::from($value);
-
-                return Theme::i()->getTemplate('global', 'support', 'global')->ticketBadge(
-                    badgeType: $status->getBadge(),
-                    name: $status->getLabel()
-                );
-            },
-            'support_tickets_priority' => function ($value) {
+            'support_tickets_status' => function ($value, $row) {
                 if (is_null($value)) {
                     return '-';
                 }
 
                 try {
-                    $priority = Priority::load($value);
+                    $ticket = Ticket::load(data_get($row, 'support_tickets_id'));
                 } catch (\OutOfRangeException $exception) {
                     return '-';
                 }
 
-                return Theme::i()->getTemplate('global', 'support', 'global')->ticketBadge(
-                    badgeType: null,
-                    name: $priority->priority,
-                    style: "background-color: $priority->color; color: #ffffff"
-                );
+                return $ticket->getStatusBadge();
             },
-            'support_tickets_severity' => function ($value) {
+            'support_tickets_priority' => function ($value, $row) {
                 if (is_null($value)) {
                     return '-';
                 }
 
                 try {
-                    $severity = Severity::load($value);
+                    $ticket = Ticket::load(data_get($row, 'support_tickets_id'));
                 } catch (\OutOfRangeException $exception) {
                     return '-';
                 }
 
-                return Theme::i()->getTemplate('global', 'support', 'global')->ticketBadge(
-                    badgeType: null,
-                    name: $severity->severity,
-                    style: "background-color: $severity->color; color: #ffffff"
-                );
+                return $ticket->getPriorityBadge();
+            },
+            'support_tickets_severity' => function ($value, $row) {
+                if (is_null($value)) {
+                    return '-';
+                }
+
+                try {
+                    $ticket = Ticket::load(data_get($row, 'support_tickets_id'));
+                } catch (\OutOfRangeException $exception) {
+                    return '-';
+                }
+
+                return $ticket->getSeverityBadge();
             },
             'support_tickets_replies' => function ($value, $row) {
                 try {
@@ -203,10 +196,10 @@ class tickets extends Controller
             ];
 
             $buttons['view'] = [
-                'icon' => 'comments',
-                'title' => 'replies',
+                'icon' => 'search',
+                'title' => 'view',
                 'link' => $this->url->setQueryString([
-                    'do' => 'replies',
+                    'do' => 'view',
                     'id' => data_get($row, 'support_tickets_id'),
                 ])->csrf(),
             ];
@@ -254,7 +247,7 @@ class tickets extends Controller
     /**
      * @throws Exception
      */
-    protected function replies(): void
+    protected function view(): void
     {
         if (! $id = Request::i()->id) {
             throw new Exception('Please provide a ticket ID.');
@@ -270,6 +263,7 @@ class tickets extends Controller
         $table->include = ['support_tickets_replies_content'];
         $table->sortBy = $table->sortBy ?: 'support_tickets_replies_created_at';
         $table->sortDirection = $table->sortDirection ?: 'desc';
+        $table->enableRealtime = true;
 
         $table->quickSearch = 'support_tickets_replies_content';
 
@@ -286,6 +280,15 @@ class tickets extends Controller
             },
         ];
 
+        Output::i()->sidebar['actions']['edit'] = [
+            'icon' => 'pencil',
+            'title' => 'edit',
+            'link' => $this->url->setQueryString([
+                'do' => 'form',
+                'id' => $id,
+            ])->csrf(),
+        ];
+
         Output::i()->sidebar['actions']['add'] = [
             'primary' => true,
             'icon' => 'plus',
@@ -299,6 +302,9 @@ class tickets extends Controller
         ];
 
         Output::i()->title = $ticket->subject;
-        Output::i()->output = (string) $table;
+        Output::i()->output = Theme::i()->getTemplate('tickets', 'support', 'admin')->ticketOverview(
+            table: $table,
+            ticket: $ticket
+        );
     }
 }

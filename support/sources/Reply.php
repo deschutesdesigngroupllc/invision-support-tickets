@@ -3,10 +3,12 @@
 namespace IPS\support;
 
 use Exception;
+use IPS\Application;
 use IPS\DateTime;
 use IPS\Helpers\Form;
 use IPS\Member;
 use IPS\Node\Model;
+use IPS\Notification;
 use IPS\support\sources\Enums\TicketStatus;
 
 /**
@@ -33,7 +35,7 @@ class Reply extends Model
 
     public static ?string $databaseTable = 'support_tickets_replies';
 
-    public static ?string $databaseColumnOrder = 'created_at';
+    public static ?string $databaseColumnOrder = 'updated_at';
 
     public static string $databaseColumnId = 'id';
 
@@ -86,7 +88,7 @@ class Reply extends Model
     public function formatFormValues(array $values): array
     {
         $status = data_get($values, 'support_tickets_status');
-        if (filled($status)) {
+        if (array_key_exists('support_tickets_status', $values)) {
             /** @var Ticket $ticket */
             $ticket = $this->parent();
             $ticket->status = $status;
@@ -96,7 +98,7 @@ class Reply extends Model
         }
 
         $priority = data_get($values, 'support_tickets_priority');
-        if (filled($priority) && $priority instanceof Priority) {
+        if (array_key_exists('support_tickets_priority', $values) && $priority instanceof Priority) {
             /** @var Ticket $ticket */
             $ticket = $this->parent();
             $ticket->priority = $priority->id;
@@ -106,7 +108,7 @@ class Reply extends Model
         }
 
         $severity = data_get($values, 'support_tickets_severity');
-        if (filled($severity) && $severity instanceof Severity) {
+        if (array_key_exists('support_tickets_severity', $values) && $severity instanceof Severity) {
             /** @var Ticket $ticket */
             $ticket = $this->parent();
             $ticket->severity = $severity->id;
@@ -116,7 +118,7 @@ class Reply extends Model
         }
 
         $notes = data_get($values, 'support_tickets_notes');
-        if (filled($notes)) {
+        if (array_key_exists('support_tickets_notes', $values)) {
             /** @var Ticket $ticket */
             $ticket = $this->parent();
             $ticket->notes = $notes;
@@ -130,13 +132,23 @@ class Reply extends Model
 
     public function save(): void
     {
-        if ($this->_new) {
+        /** @var Ticket $ticket */
+        $ticket = $this->parent();
+        $new = $this->_new;
+
+        if ($new) {
             $this->created_at = DateTime::create()->getTimestamp();
+            $this->member_id = Member::loggedIn()->member_id;
         }
 
-        $this->member_id = Member::loggedIn()->member_id;
         $this->updated_at = DateTime::create()->getTimestamp();
 
         parent::save();
+
+        if ($new) {
+            $notification = new Notification(Application::load('support'), 'support_ticket_reply', $this);
+            $notification->recipients->attach(Member::load($ticket->member_id));
+            $notification->send();
+        }
     }
 }
