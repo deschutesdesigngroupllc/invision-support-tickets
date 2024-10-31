@@ -2,11 +2,13 @@
 
 namespace IPS\support\extensions\core\FrontNavigation;
 
+use Illuminate\Http\Client\ConnectionException;
 use IPS\core\FrontNavigation\FrontNavigationAbstract;
 use IPS\Dispatcher;
 use IPS\Http\Url;
 use IPS\Member;
 use IPS\Member as MemberClass;
+use IPS\support\License;
 use IPS\support\Ticket as TicketModel;
 
 use function defined;
@@ -25,8 +27,15 @@ class Ticket extends FrontNavigationAbstract
         return MemberClass::loggedIn()->language()->addToStack('frontnavigation_support');
     }
 
+    /**
+     * @throws ConnectionException
+     */
     public static function isEnabled(): bool
     {
+        if (! License::i()->active()) {
+            return false;
+        }
+
         if (! Member::loggedIn()->member_id) {
             return false;
         }

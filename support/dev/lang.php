@@ -16,6 +16,12 @@ $lang = [
 
     'frontnavigation_support' => 'Support Tickets',
 
+    'support_configuration_clear' => 'Clear Data',
+    'support_confirm_clear_title' => 'Clear Data',
+    'support_confirm_clear_message' => 'Are you sure you wish to clear all your support settings? This will reset all settings to the initial default factory state. This cannot be undone. This will also deactivate your current license key.',
+    'support_confirm_clear' => 'Clear',
+    'support_confirm_clear_success' => 'Your settings have been successfully reset.',
+
     'support_tickets_settings' => 'Settings',
     'support_tickets_settings_license_tab' => 'License',
     'support_tickets_settings_mail_tab' => 'Mail',

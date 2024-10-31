@@ -59,28 +59,30 @@
             </div>
         </div>
     </div>
-    <div class="ipsSpanGrid__12 i-flex i-flex-direction_column i-gap_2">
-        <div class="ipsBox">
-            <div class="ipsBox__header ">
-                {lang="support_tickets_purchase_ids"}
-            </div>
-            <div class="i-padding_2 i-text-align_start">
-                {{if count($ticket->getPurchases())}}
-                    {{foreach $ticket->getPurchases() as $purchaseId => $purchase}}
-                        <div class="i-color_contrast i-padding-top_1 i-padding-bottom_1">
-                            <a href="{url='app=nexus&module=payments&controller=invoices&do=view&id={$purchase->original_invoice?->id}'}" target="_blank">
-                                {expression="\IPS\support\Ticket::getPurchaseName($purchase)"}
-                            </a>
+    {{if \IPS\Settings::i()->support_tickets_commerce_enable}}
+        <div class="ipsSpanGrid__12 i-flex i-flex-direction_column i-gap_2">
+            <div class="ipsBox">
+                <div class="ipsBox__header ">
+                    {lang="support_tickets_purchase_ids"}
+                </div>
+                <div class="i-padding_2 i-text-align_start">
+                    {{if count($ticket->getPurchases())}}
+                        {{foreach $ticket->getPurchases() as $purchaseId => $purchase}}
+                            <div class="i-color_contrast i-padding-top_1 i-padding-bottom_1">
+                                <a href="{url='app=nexus&module=payments&controller=invoices&do=view&id={$purchase->original_invoice?->id}'}" target="_blank">
+                                    {expression="\IPS\support\Ticket::getPurchaseName($purchase)"}
+                                </a>
+                            </div>
+                        {{endforeach}}
+                    {{else}}
+                        <div class="i-color_soft">
+                            {lang="support_tickets_purchase_ids_none"}
                         </div>
-                    {{endforeach}}
-                {{else}}
-                    <div class="i-color_soft">
-                        {lang="support_tickets_purchase_ids_none"}
-                    </div>
-                {{endif}}
+                    {{endif}}
+                </div>
             </div>
         </div>
-    </div>
+    {{endif}}
 </div>
 
 {$table|raw}

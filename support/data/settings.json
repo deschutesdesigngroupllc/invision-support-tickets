@@ -4,6 +4,10 @@
         "default": ""
     },
     {
+        "key": "support_tickets_instance_id",
+        "default": ""
+    },
+    {
         "key": "support_tickets_license_key",
         "default": ""
     },

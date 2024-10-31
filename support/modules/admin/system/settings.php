@@ -3,12 +3,16 @@
 namespace IPS\support\modules\admin\system;
 
 use DomainException;
+use Exception;
+use Illuminate\Http\Client\ConnectionException;
 use IPS\Dispatcher;
 use IPS\Dispatcher\Controller;
 use IPS\Helpers\Form;
 use IPS\Helpers\Form\Text;
+use IPS\Http\Url;
 use IPS\Member;
 use IPS\Output;
+use IPS\Request;
 use IPS\Settings as IPSSettings;
 use IPS\support\License;
 
@@ -49,7 +53,7 @@ class settings extends Controller
             $data = $result->json();
 
             IPSSettings::i()->changeValues([
-                'discord_license_instance_id' => data_get($data, 'instance.id'),
+                'support_tickets_instance_id' => data_get($data, 'instance.id'),
             ]);
         }));
 
@@ -76,7 +80,42 @@ class settings extends Controller
             $form->saveAsSettings($values);
         }
 
+        Output::i()->sidebar['actions']['clear'] = [
+            'primary' => false,
+            'icon' => 'trash',
+            'title' => 'support_configuration_clear',
+            'link' => Url::internal('app=support&module=system&controller=settings')->setQueryString([
+                'do' => 'clear',
+            ]),
+        ];
+
         Output::i()->title = Member::loggedIn()->language()->addToStack('support_tickets_settings');
         Output::i()->output = $form;
+    }
+
+    /**
+     * @throws ConnectionException
+     * @throws Exception
+     */
+    public function clear(): void
+    {
+        Request::i()->confirmedDelete('support_confirm_clear_title', 'support_confirm_clear_message', 'support_confirm_clear');
+
+        $licenseKey = IPSSettings::i()->support_tickets_license_key;
+        $instanceId = IPSSettings::i()->support_tickets_instance_id;
+
+        if ($licenseKey && $instanceId) {
+            License::i()->deactivate($licenseKey, $instanceId);
+        }
+
+        IPSSettings::i()->changeValues([
+            'support_tickets_license_key' => null,
+            'support_tickets_instance_id' => null,
+            'support_tickets_commerce_enable' => false,
+            'support_tickets_mailers_sendgrid_apikey' => null,
+            'support_tickets_mailers' => null,
+        ]);
+
+        Output::i()->redirect(Url::internal('app=support&module=system&controller=settings'), 'support_confirm_clear_success');
     }
 }

@@ -4,6 +4,7 @@ namespace IPS\support\modules\front\tickets;
 
 use ErrorException;
 use Exception;
+use Illuminate\Http\Client\ConnectionException;
 use IPS\Dispatcher\Controller;
 use IPS\Helpers\Form;
 use IPS\Member;
@@ -11,6 +12,7 @@ use IPS\nexus\Purchase;
 use IPS\Output;
 use IPS\Request;
 use IPS\Settings;
+use IPS\support\License;
 use IPS\support\Priority;
 use IPS\support\Severity;
 use IPS\support\sources\Enums\TicketStatus;
@@ -26,6 +28,19 @@ if (! defined('\IPS\SUITE_UNIQUE_KEY')) {
 
 class tickets extends Controller
 {
+    /**
+     * @throws ConnectionException
+     * @throws Exception
+     */
+    public function execute(): void
+    {
+        if (! License::i()->active()) {
+            throw new Exception('The support application is not active.');
+        }
+
+        parent::execute();
+    }
+
     /**
      * @throws ErrorException
      */

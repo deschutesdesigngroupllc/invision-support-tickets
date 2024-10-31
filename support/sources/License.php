@@ -23,8 +23,8 @@ class License extends Singleton
      */
     public function active(): bool
     {
-        $licenseKey = Settings::i()->support_license_key;
-        $instanceId = Settings::i()->support_license_instance_id;
+        $licenseKey = Settings::i()->support_tickets_license_key;
+        $instanceId = Settings::i()->support_tickets_instance_id;
 
         if (! $licenseKey || ! $instanceId) {
             return false;
