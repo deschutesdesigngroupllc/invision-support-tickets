@@ -151,31 +151,31 @@ class Ticket extends Model
         parent::save();
 
         if ($new) {
-            $notification = new Notification(Application::load('support'), 'support_ticket_submitted', $this);
+            $notification = new Notification(Application::load('support'), 'support_ticket_submitted', $this, [$this]);
             $notification->recipients->attach(Member::load($this->member_id));
             $notification->send();
         }
 
         if (data_get($changes, 'status') === TicketStatus::CLOSED->value) {
-            $notification = new Notification(Application::load('support'), 'support_ticket_closed', $this);
+            $notification = new Notification(Application::load('support'), 'support_ticket_closed', $this, [$this]);
             $notification->recipients->attach(Member::load($this->member_id));
             $notification->send();
         }
 
         if (data_get($changes, 'status') === TicketStatus::SOLVED->value) {
-            $notification = new Notification(Application::load('support'), 'support_ticket_solved', $this);
+            $notification = new Notification(Application::load('support'), 'support_ticket_solved', $this, [$this]);
             $notification->recipients->attach(Member::load($this->member_id));
             $notification->send();
         }
 
         if (data_get($changes, 'status') === TicketStatus::ON_HOLD->value) {
-            $notification = new Notification(Application::load('support'), 'support_ticket_hold', $this);
+            $notification = new Notification(Application::load('support'), 'support_ticket_hold', $this, [$this]);
             $notification->recipients->attach(Member::load($this->member_id));
             $notification->send();
         }
 
         if (array_key_exists('assigned_member_id', $changes) && filled(data_get($changes, 'assigned_member_id'))) {
-            $notification = new Notification(Application::load('support'), 'support_ticket_assigned', $this);
+            $notification = new Notification(Application::load('support'), 'support_ticket_assigned', $this, [$this]);
             $notification->recipients->attach(Member::load($this->assigned_member_id));
             $notification->send();
         }

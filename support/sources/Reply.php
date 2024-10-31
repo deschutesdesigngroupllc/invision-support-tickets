@@ -149,13 +149,13 @@ class Reply extends Model
 
         if ($new) {
             if ($ticket->member_id !== $this->member_id) {
-                $notification = new Notification(Application::load('support'), 'support_ticket_reply', $this);
+                $notification = new Notification(Application::load('support'), 'support_ticket_reply', $this, [$ticket, $this]);
                 $notification->recipients->attach(Member::load($ticket->member_id));
                 $notification->send();
             }
 
             if (filled($ticket->assigned_member_id) && $this->member_id !== $ticket->assigned_member_id) {
-                $notification = new Notification(Application::load('support'), 'support_ticket_assigned_reply', $ticket);
+                $notification = new Notification(Application::load('support'), 'support_ticket_assigned_reply', $ticket, [$ticket, $this]);
                 $notification->recipients->attach(Member::load($ticket->assigned_member_id));
                 $notification->send();
             }

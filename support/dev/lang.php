@@ -149,4 +149,6 @@ $lang = [
     'support_tickets_notification_ticket_closed' => 'Your support ticket was closed.',
     'support_tickets_notification_ticket_assigned' => 'A support ticket has been assigned to you.',
     'support_tickets_notification_ticket_assigned_reply' => 'A support ticket you are assigned to has a new reply.',
+
+    'view_ticket' => 'View Ticket',
 ];
