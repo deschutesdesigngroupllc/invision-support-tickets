@@ -38,8 +38,8 @@ $lang = [
     'support_tickets_notes_desc' => 'Add any notes to the support ticket.',
     'support_tickets_replies' => 'Replies',
     'support_tickets_replies_last_at' => 'Last Reply',
-    'support_tickets_updated_at' => 'Updated At',
-    'support_tickets_created_at' => 'Created At',
+    'support_tickets_updated_at' => 'Last Updated At',
+    'support_tickets_created_at' => 'Opened',
 
     'support_tickets_replies_content' => 'Reply',
 
@@ -82,6 +82,7 @@ $lang = [
     'support_tickets_filter_new' => 'New',
     'support_tickets_filter_needing_reply' => 'Awaiting Support Reply',
     'support_tickets_filter_waiting_reply' => 'Awaiting Customer Reply',
+    'support_tickets_filter_hold' => 'On Hold',
     'support_tickets_filter_solved' => 'Solved',
 
     'notifications__support_Ticket' => 'Support Tickets',

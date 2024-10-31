@@ -230,6 +230,7 @@ class tickets extends Controller
         $table->filters['support_tickets_filter_new'] = ['support_tickets_status=?', TicketStatus::NEW->value];
         $table->filters['support_tickets_filter_needing_reply'] = [Db::i()->findInSet('support_tickets_status', [TicketStatus::OPEN->value, TicketStatus::NEW->value])];
         $table->filters['support_tickets_filter_waiting_reply'] = [Db::i()->findInSet('support_tickets_status', [TicketStatus::PENDING->value])];
+        $table->filters['support_tickets_filter_hold'] = ['support_tickets_status=?', TicketStatus::ON_HOLD->value];
         $table->filters['support_tickets_filter_solved'] = ['support_tickets_status=?', TicketStatus::SOLVED->value];
 
         Output::i()->sidebar['actions']['add'] = [
@@ -301,7 +302,7 @@ class tickets extends Controller
             'data' => ['ipsDialog' => '', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('reply')],
         ];
 
-        Output::i()->title = $ticket->subject;
+        Output::i()->title = Member::loggedIn()->language()->addToStack('support_ticket');
         Output::i()->output = Theme::i()->getTemplate('tickets', 'support', 'admin')->ticketOverview(
             table: $table,
             ticket: $ticket
