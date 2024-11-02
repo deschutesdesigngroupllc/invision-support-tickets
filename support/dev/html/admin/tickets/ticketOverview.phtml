@@ -69,9 +69,13 @@
                     {{if count($ticket->getPurchases())}}
                         {{foreach $ticket->getPurchases() as $purchaseId => $purchase}}
                             <div class="i-color_contrast i-gap_2">
-                                <a href="{url='app=nexus&module=payments&controller=invoices&do=view&id={$purchase->original_invoice?->id}'}" target="_blank">
-                                    {expression="\IPS\support\Ticket::getPurchaseName($purchase)"}
-                                </a>
+                                {{if isset($purchase["admin_invoice_url"])}}
+                                    <a href="{$purchase["admin_invoice_url"]}" target="_blank">
+                                        {expression="data_get($purchase, 'name')"}
+                                    </a>
+                                {{else}}
+                                    {expression="data_get($purchase, 'name')"}
+                                {{endif}}
                             </div>
                         {{endforeach}}
                     {{else}}

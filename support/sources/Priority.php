@@ -45,7 +45,7 @@ class Priority extends Model implements Permissions
     protected function get__badge(): ?array
     {
         $color = <<<HTML
-<div class="ipsBadge" style="background-color: $this->color; color: #ffffff">TEST</div>
+<div class="ipsBadge" style="background-color: $this->color; color: #ffffff">$this->priority</div>
 HTML;
 
         return [

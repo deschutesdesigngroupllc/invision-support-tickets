@@ -2,16 +2,20 @@
 
 namespace IPS\support;
 
+use DateInterval;
 use ErrorException;
+use Exception;
 use Illuminate\Support\Str;
 use IPS\Application;
 use IPS\DateTime;
+use IPS\Db;
 use IPS\Helpers\Form;
 use IPS\Http\Url;
 use IPS\Member;
 use IPS\nexus\Purchase;
 use IPS\Node\Model;
 use IPS\Notification;
+use IPS\Patterns\ActiveRecordIterator;
 use IPS\Settings;
 use IPS\support\sources\Enums\TicketStatus;
 use IPS\Theme;
@@ -135,13 +139,28 @@ class Ticket extends Model
         return parent::formatFormValues($values);
     }
 
+    /**
+     * @throws Exception
+     */
     public function save(): void
     {
         $new = $this->_new;
 
         if ($new) {
             $this->created_at = DateTime::create()->getTimestamp();
-            $this->member_id = Member::loggedIn()->member_id;
+
+            if (blank($this->member_id)) {
+                $this->member_id = Member::loggedIn()->member_id;
+            }
+
+            $interval = Settings::i()->support_tickets_submission_interval ?? null;
+            if (filled($interval) && (int) $interval !== 0 && ! Member::loggedIn()->isAdmin()) {
+                $date = DateTime::create()->sub(new DateInterval("PT{$interval}M"))->getTimestamp();
+
+                if (Db::i()->select('support_tickets_created_at', Ticket::$databaseTable, ['support_tickets_created_at>?', $date])->count()) {
+                    throw new Exception('You have exceed the amount of tickets that can be submitted in the configured time interval.');
+                }
+            }
         }
 
         $this->updated_at = DateTime::create()->getTimestamp();
@@ -154,6 +173,23 @@ class Ticket extends Model
             $notification = new Notification(Application::load('support'), 'support_ticket_submitted', $this, [$this]);
             $notification->recipients->attach(Member::load($this->member_id));
             $notification->send();
+
+            $groups = collect(json_decode(Settings::i()->support_tickets_notifications_submitted_group ?? '', true));
+
+            if (filled($groups)) {
+                $groups->each(function ($groupId) {
+                    $recipients = collect(iterator_to_array(new ActiveRecordIterator(
+                        iterator: Db::i()->select('*', Member::$databaseTable, ['member_group_id=? OR FIND_IN_SET( ?, mgroup_others )', $groupId, $groupId]),
+                        classname: Member::class
+                    )));
+
+                    if (filled($recipients)) {
+                        $notification = new Notification(Application::load('support'), 'support_ticket_created', $this, [$this]);
+                        $recipients->each(fn (Member $member) => $notification->recipients->attach($member));
+                        $notification->send();
+                    }
+                });
+            }
         }
 
         if (data_get($changes, 'status') === TicketStatus::CLOSED->value) {
@@ -193,7 +229,7 @@ class Ticket extends Model
 
     public function adminUrl(): Url|string|null
     {
-        return Url::internal("app=support&module=system&controller=tickets&do=view&id=$this->id", 'admin')->csrf();
+        return Url::internal("app=support&module=system&controller=tickets&do=view&id=$this->id", 'admin');
     }
 
     public function url(): Url|string|null
@@ -272,7 +308,20 @@ class Ticket extends Model
                 return [];
             }
 
-            return [$id => $purchase];
+            try {
+                $invoice = $purchase->original_invoice;
+
+                $frontUrl = $invoice->url();
+                $adminUrl = $invoice->acpUrl();
+            } catch (\OutOfRangeException $exception) {
+                $invoice = null;
+            }
+
+            return [$id => [
+                'name' => Ticket::getPurchaseName($purchase),
+                'front_invoice_url' => $frontUrl ?? null,
+                'admin_invoice_url' => $adminUrl ?? null
+            ]];
         })->toArray();
     }
 

@@ -8,11 +8,10 @@ use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Carbon;
 use IPS\Data\Store;
-use IPS\Patterns\Singleton;
 use IPS\Settings;
 use OutOfRangeException;
 
-class License extends Singleton
+class License
 {
     protected static string $baseUrl = 'https://api.lemonsqueezy.com';
 

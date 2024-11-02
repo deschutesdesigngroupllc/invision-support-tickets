@@ -53,9 +53,15 @@
             <div>
                 <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_purchase_ids"}</div>
                 {{foreach $ticket->getPurchases() as $purchaseId => $purchase}}
-                <div class="i-color_contrast i-gap_2">
-                    {expression="\IPS\support\Ticket::getPurchaseName($purchase)"}
-                </div>
+                    <div class="i-color_contrast i-gap_2">
+                        {{if isset($purchase["admin_invoice_url"])}}
+                            <a href="{$purchase["front_invoice_url"]}" target="_blank">
+                                {expression="data_get($purchase, 'name')"}
+                            </a>
+                        {{else}}
+                            {expression="data_get($purchase, 'name')"}
+                        {{endif}}
+                    </div>
                 {{endforeach}}
             </div>
             {{endif}}

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="support" version="10000">
+ <app key="support" version="10003">
   <word key="__app_support" js="0">Support</word>
   <word key="menutab__support" js="0">Support</word>
   <word key="menutab__support_icon" js="0">headset</word>
@@ -10,19 +10,62 @@
   <word key="menu__support_system_severities" js="0">Severities</word>
   <word key="menu__support_system_priorities" js="0">Priorities</word>
   <word key="module__support_tickets" js="0">Support Tickets</word>
+  <word key="__api_support_sendgrid" js="0">Sendgrid</word>
+  <word key="frontnavigation_support" js="0">Support Tickets</word>
+  <word key="support_configuration_clear" js="0">Clear Data</word>
+  <word key="support_confirm_clear_title" js="0">Clear Data</word>
+  <word key="support_confirm_clear_message" js="0">Are you sure you wish to clear all your support settings? This will reset all settings to the initial default factory state. This cannot be undone. This will also deactivate your current license key.</word>
+  <word key="support_confirm_clear" js="0">Clear</word>
+  <word key="support_confirm_clear_success" js="0">Your settings have been successfully reset.</word>
+  <word key="support_tickets_settings" js="0">Settings</word>
+  <word key="support_tickets_settings_license_tab" js="0">License</word>
+  <word key="support_tickets_settings_mail_tab" js="0">Mail</word>
+  <word key="support_tickets_settings_config_tab" js="0">Configuration</word>
+  <word key="support_tickets_submission" js="0">Submissions</word>
+  <word key="support_tickets_submission_interval" js="0">Interval</word>
+  <word key="support_tickets_submission_interval_none" js="0">No limit</word>
+  <word key="support_tickets_submission_interval_desc" js="0">How often are members able to submit tickets? This will help reduce spam and necessary ticket creation.</word>
+  <word key="support_tickets_commerce" js="0">Commerce</word>
+  <word key="support_tickets_commerce_enable" js="0">Enable</word>
+  <word key="support_tickets_commerce_enable_desc" js="0">If you have the Commerce package, enable to allow members to associate support tickets with a recent purchase.</word>
+  <word key="support_tickets_license_key" js="0">License Key</word>
+  <word key="support_tickets_license_key_desc" js="0">Your support license key.</word>
+  <word key="support_tickets_instance_id" js="0">Instance ID</word>
+  <word key="support_tickets_mailers" js="0">Mailers</word>
+  <word key="support_tickets_mailers_desc" js="0">Support can integrate with several email providers to expose additional functionality. Choose a provider to get started.</word>
+  <word key="support_tickets_mailers_sendgrid_apikey" js="0">Sendgrid API Key</word>
+  <word key="support_tickets_mailers_sendgrid_apikey_desc" js="0">Your Sendgrid API key that will allow inbound emails to start support tickets.</word>
+  <word key="support_tickets_notifications" js="0">Notifications</word>
+  <word key="support_tickets_notifications_submitted_group" js="0">Created</word>
+  <word key="support_tickets_notifications_submitted_group_desc" js="0">Send a notification to this group when a support ticket has been created.</word>
   <word key="support_ticket" js="0">Ticket</word>
+  <word key="support_ticket_reply" js="0">Reply</word>
   <word key="support_ticket_notes" js="0">Notes</word>
   <word key="support_tickets_id" js="0">ID</word>
   <word key="support_tickets_member_id" js="0">Member</word>
+  <word key="support_tickets_member_id_desc" js="0">The member who filed the support ticket.</word>
   <word key="support_tickets_assigned_member_id" js="0">Assigned To</word>
+  <word key="support_tickets_assigned_member_id_desc" js="0">The member responsible for resolving the support ticket.</word>
   <word key="support_tickets_subject" js="0">Subject</word>
+  <word key="support_tickets_subject_desc" js="0">A brief overview of the ticket details</word>
+  <word key="support_tickets_purchase_ids" js="0">Purchases</word>
+  <word key="support_tickets_purchase_ids_desc" js="0">(Optional) Select the purchases this support ticket is regarding.</word>
+  <word key="support_tickets_purchase_ids_none" js="0">Does not apply to a purchase.</word>
   <word key="support_tickets_content" js="0">Content</word>
+  <word key="support_tickets_content_desc" js="0">Please provide as much detail as possible so that we may best assist you.</word>
   <word key="support_tickets_priority" js="0">Priority</word>
+  <word key="support_tickets_priority_desc" js="0">The support ticket priority.</word>
   <word key="support_tickets_severity" js="0">Severity</word>
+  <word key="support_tickets_severity_desc" js="0">The support ticket severity.</word>
   <word key="support_tickets_status" js="0">Status</word>
+  <word key="support_tickets_status_desc" js="0">The support ticket status.</word>
   <word key="support_tickets_notes" js="0">Notes</word>
-  <word key="support_tickets_updated_at" js="0">Updated At</word>
-  <word key="support_tickets_created_at" js="0">Created At</word>
+  <word key="support_tickets_notes_desc" js="0">Add any notes to the support ticket.</word>
+  <word key="support_tickets_replies" js="0">Replies</word>
+  <word key="support_tickets_replies_last_at" js="0">Last Reply</word>
+  <word key="support_tickets_updated_at" js="0">Last Updated At</word>
+  <word key="support_tickets_created_at" js="0">Opened</word>
+  <word key="support_tickets_replies_content" js="0">Reply</word>
   <word key="r__tickets" js="0">Tickets</word>
   <word key="r__tickets_manage" js="0">Can manage tickets?</word>
   <word key="r__severities" js="0">Severities</word>
@@ -30,5 +73,80 @@
   <word key="r__priorities" js="0">Priorities</word>
   <word key="r__priorities_manage" js="0">Can manage priorities?</word>
   <word key="support_tickets" js="0">Support Tickets</word>
+  <word key="support_tickets_desc" js="0">A history of your most recent support tickets.</word>
+  <word key="support_tickets_new" js="0">New Support Ticket</word>
+  <word key="support_tickets_new_desc" js="0">Submit a support ticket and our staff will reply as soon as possible.</word>
+  <word key="support_tickets_new_success" js="0">Your support ticket has been successfully submitted.</word>
+  <word key="support_tickets_view" js="0">View</word>
+  <word key="support_tickets_solve" js="0">Mark Solved</word>
+  <word key="support_tickets_solve_success" js="0">The support ticket has been successfully marked solved.</word>
+  <word key="support_tickets_solve_confirm" js="0">Are you sure you want to mark this support ticket as solve?</word>
+  <word key="support_tickets_solve_confirm_desc" js="0">Please confirm that you wish to mark this support ticket as solved.</word>
+  <word key="support_tickets_close" js="0">Close</word>
+  <word key="support_tickets_close_success" js="0">The support ticket has been successfully closed.</word>
+  <word key="support_tickets_close_confirm" js="0">Are you sure you want to close this support ticket?</word>
+  <word key="support_tickets_close_confirm_desc" js="0">Please confirm that you wish to close this support ticket.</word>
+  <word key="support_tickets_reopen" js="0">Re-Open</word>
+  <word key="support_tickets_reopen_success" js="0">The support ticket has been successfully re-opened.</word>
+  <word key="support_tickets_reopen_confirm" js="0">Are you sure you want to re-open this support ticket?</word>
+  <word key="support_tickets_reopen_confirm_desc" js="0">Please confirm that you wish to re-open this support ticket.</word>
+  <word key="support_tickets_delete_success" js="0">The support ticket has been successfully deleted.</word>
+  <word key="support_tickets_reply_success" js="0">Your support ticket reply has been successfully sent.</word>
+  <word key="support_tickets_assign" js="0">Assign</word>
+  <word key="support_tickets_assign_member" js="0">Member</word>
+  <word key="support_tickets_assign_member_desc" js="0">Assign a member to this support ticket.</word>
+  <word key="support_tickets_assign_member_success" js="0">The member has been successfully assigned.</word>
+  <word key="support_tickets_status_new" js="0">New</word>
+  <word key="support_tickets_status_open" js="0">Open</word>
+  <word key="support_tickets_status_pending" js="0">Pending</word>
+  <word key="support_tickets_status_on_hold" js="0">On Hold</word>
+  <word key="support_tickets_status_solved" js="0">Solved</word>
+  <word key="support_tickets_status_closed" js="0">Closed</word>
+  <word key="support_tickets_filter_assigned" js="0">Assigned To Me</word>
+  <word key="support_tickets_filter_assigned_needing_reply" js="0"><![CDATA[Assigned To Me & Needing Reply]]></word>
+  <word key="support_tickets_filter_new" js="0">New</word>
+  <word key="support_tickets_filter_needing_reply" js="0">Awaiting Support Reply</word>
+  <word key="support_tickets_filter_waiting_reply" js="0">Awaiting Customer Reply</word>
+  <word key="support_tickets_filter_hold" js="0">On Hold</word>
+  <word key="support_tickets_filter_solved" js="0">Solved</word>
+  <word key="support_tickets_filter_closed" js="0">Closed</word>
+  <word key="notifications__support_Ticket" js="0">Support Tickets</word>
+  <word key="notifications__support_Ticket_ticket_submitted" js="0">Submitted</word>
+  <word key="notifications__support_Ticket_ticket_submitted_desc" js="0">Send a notification when a support ticket is submitted.</word>
+  <word key="notifications__support_Ticket_ticket_created" js="0">Created</word>
+  <word key="notifications__support_Ticket_ticket_created_desc" js="0">Send a notification when a support ticket is submitted.</word>
+  <word key="notifications__support_Ticket_ticket_reply" js="0">New Reply</word>
+  <word key="notifications__support_Ticket_ticket_reply_desc" js="0">Send a notification when a new reply is posted to a support ticket.</word>
+  <word key="notifications__support_Ticket_ticket_solved" js="0">Solved or Closed</word>
+  <word key="notifications__support_Ticket_ticket_solved_desc" js="0">Send a notification when a support ticket is solved or closed.</word>
+  <word key="notifications__support_Ticket_ticket_assigned" js="0">Assigned</word>
+  <word key="notifications__support_Ticket_ticket_assigned_desc" js="0">Send a notification when a support ticket is assigned to you.</word>
+  <word key="notifications__support_Ticket_ticket_assigned_reply" js="0">Assigned Reply</word>
+  <word key="notifications__support_Ticket_ticket_assigned_reply_desc" js="0">Send a notification when a support ticket that is assigned to you has a new reply.</word>
+  <word key="mailsub__support_notification_support_ticket_submitted" js="0">Your support ticket was successfully submitted</word>
+  <word key="mailsub__support_notification_support_ticket_created" js="0">A new support ticket was submitted</word>
+  <word key="mailsub__support_notification_support_ticket_solved" js="0">Your support ticket was marked solved</word>
+  <word key="mailsub__support_notification_support_ticket_closed" js="0">Your support ticket was closed</word>
+  <word key="mailsub__support_notification_support_ticket_reply" js="0">A new reply has been added to your support ticket</word>
+  <word key="mailsub__support_notification_support_ticket_hold" js="0">Your support ticket was placed on hold</word>
+  <word key="mailsub__support_notification_support_ticket_assigned" js="0">A support ticket has been assigned to you</word>
+  <word key="mailsub__support_notification_support_ticket_assigned_reply" js="0">A support ticket you are assigned to has a new reply</word>
+  <word key="emailtpl_notification_support_ticket_solved" js="0">Support Ticket Solved</word>
+  <word key="emailtpl_notification_support_ticket_submitted" js="0">Support Ticket Submitted</word>
+  <word key="emailtpl_notification_support_ticket_created" js="0">Support Ticket Crated</word>
+  <word key="emailtpl_notification_support_ticket_closed" js="0">Support Ticket Closed</word>
+  <word key="emailtpl_notification_support_ticket_hold" js="0">Support Ticked On-Hold</word>
+  <word key="emailtpl_notification_support_ticket_reply" js="0">Support Ticket Reply</word>
+  <word key="emailtpl_notification_support_ticket_assigned" js="0">Support Ticket Assigned</word>
+  <word key="emailtpl_notification_support_ticket_assigned_reply" js="0">Support Ticket Assigned Reply</word>
+  <word key="support_tickets_notification_ticket_submitted" js="0">Your support ticket was successfully submitted.</word>
+  <word key="support_tickets_notification_ticket_created" js="0">A new support ticket was submitted.</word>
+  <word key="support_tickets_notification_ticket_reply" js="0">A new reply has been added to your support ticket.</word>
+  <word key="support_tickets_notification_ticket_hold" js="0">Your support ticket was placed on hold.</word>
+  <word key="support_tickets_notification_ticket_solved" js="0">Your support ticket was marked solved.</word>
+  <word key="support_tickets_notification_ticket_closed" js="0">Your support ticket was closed.</word>
+  <word key="support_tickets_notification_ticket_assigned" js="0">A support ticket has been assigned to you.</word>
+  <word key="support_tickets_notification_ticket_assigned_reply" js="0">A support ticket you are assigned to has a new reply.</word>
+  <word key="view_ticket" js="0">View Ticket</word>
  </app>
 </language>

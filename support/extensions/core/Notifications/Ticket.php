@@ -29,6 +29,15 @@ class Ticket extends NotificationsAbstract
                 'default' => ['inline', 'push', 'email'],
                 'disabled' => [],
             ],
+            'support_ticket_created' => [
+                'type' => 'standard',
+                'notificationTypes' => ['support_ticket_created'],
+                'title' => 'notifications__support_Ticket_ticket_created',
+                'showTitle' => true,
+                'description' => 'notifications__support_Ticket_ticket_created_desc',
+                'default' => ['inline', 'push', 'email'],
+                'disabled' => [],
+            ],
             'support_ticket_reply' => [
                 'type' => 'standard',
                 'notificationTypes' => ['support_ticket_reply'],
@@ -78,6 +87,19 @@ class Ticket extends NotificationsAbstract
         return [
             'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_submitted'),
             'url' => $item->url(),
+            'content' => $item->content,
+            'author' => MemberClass::load($item->member_id),
+        ];
+    }
+
+    public function parse_support_ticket_created(Inline $notification, bool $htmlEscape = true): array
+    {
+        /** @var TicketModel $item */
+        $item = $notification->item;
+
+        return [
+            'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_created'),
+            'url' => $item->adminUrl(),
             'content' => $item->content,
             'author' => MemberClass::load($item->member_id),
         ];

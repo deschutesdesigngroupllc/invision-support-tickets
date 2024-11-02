@@ -1,7 +1,7 @@
 [
     {
         "key": "support_tickets_commerce_enable",
-        "default": ""
+        "default": "false"
     },
     {
         "key": "support_tickets_instance_id",
@@ -13,10 +13,14 @@
     },
     {
         "key": "support_tickets_mailers",
+        "default": "none"
+    },
+    {
+        "key": "support_tickets_notifications_submitted_group",
         "default": ""
     },
     {
-        "key": "support_tickets_mailers_sendgrid_apikey",
-        "default": ""
+        "key": "support_tickets_submission_interval",
+        "default": "0"
     }
 ]

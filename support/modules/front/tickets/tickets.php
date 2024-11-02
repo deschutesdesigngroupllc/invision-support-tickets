@@ -35,7 +35,9 @@ class tickets extends Controller
      */
     public function execute(): void
     {
-        if (! License::i()->active()) {
+        $license = new License();
+
+        if (! $license->active()) {
             throw new Exception('The support application is not active.');
         }
 

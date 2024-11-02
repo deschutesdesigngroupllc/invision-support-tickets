@@ -32,7 +32,8 @@ class Ticket extends FrontNavigationAbstract
      */
     public static function isEnabled(): bool
     {
-        if (! License::i()->active()) {
+        $license = new License();
+        if (! $license->active()) {
             return false;
         }
 

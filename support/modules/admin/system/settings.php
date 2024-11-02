@@ -8,7 +8,6 @@ use Illuminate\Http\Client\ConnectionException;
 use IPS\Dispatcher;
 use IPS\Dispatcher\Controller;
 use IPS\Helpers\Form;
-use IPS\Helpers\Form\Text;
 use IPS\Http\Url;
 use IPS\Member;
 use IPS\Output;
@@ -39,12 +38,13 @@ class settings extends Controller
         $form = new Form;
 
         $form->addTab('support_tickets_settings_license_tab');
-        $form->add(new Form\Text('support_tickets_license_key', IPSSettings::i()->support_tickets_license_key ?: null, true, [], function ($value) {
+        $form->add(new Form\Text('support_tickets_license_key', IPSSettings::i()->support_tickets_license_key ?? null, true, [], function ($value) {
             if ($value === IPSSettings::i()->support_tickets_license_key) {
                 return;
             }
 
-            $result = License::i()->activate($value);
+            $license = new License();
+            $result = $license->activate($value);
 
             if (! $result->successful()) {
                 throw new DomainException('The license key you provided is not valid.');
@@ -58,25 +58,34 @@ class settings extends Controller
         }));
 
         $form->addTab('support_tickets_settings_mail_tab');
-        $form->add(new Form\Radio('support_tickets_mailers', null, false, [
+        $form->add(new Form\Radio('support_tickets_mailers', IPSSettings::i()->support_tickets_mailers ?? 'none', false, [
             'options' => [
+                'none' => 'None',
                 'sendgrid' => 'Sendgrid',
             ],
             'descriptions' => [
                 'sendgrid' => 'sendgrid_desc',
             ],
-            'toggles' => [
-                'sendgrid' => ['support_mailers_sendgrid_apikey'],
-            ],
         ]));
 
-        $form->add(new Text('support_tickets_mailers_sendgrid_apikey', IPSSettings::i()->support_tickets_mailers_sendgrid_apikey, false, [], null, null, null, 'support_mailers_sendgrid_apikey'));
-
         $form->addTab('support_tickets_settings_config_tab');
+        $form->addHeader('support_tickets_submission');
+        $form->add(new Form\Interval('support_tickets_submission_interval', IPSSettings::i()->support_tickets_submission_interval ?? 0, false, [
+            'valueAs' => Form\Interval::MINUTES,
+            'unlimited' => 0,
+            'unlimitedLang' => 'support_tickets_submission_interval_none'
+        ]));
         $form->addHeader('support_tickets_commerce');
-        $form->add(new Form\YesNo('support_tickets_commerce_enable', IPSSettings::i()->support_tickets_commerce_enable, false));
+        $form->add(new Form\YesNo('support_tickets_commerce_enable', IPSSettings::i()->support_tickets_commerce_enable ?? false, false));
+        $form->addHeader('support_tickets_notifications');
+        $form->add(new Form\Select('support_tickets_notifications_submitted_group', json_decode(IPSSettings::i()->support_tickets_notifications_submitted_group ?? '', true), false, [
+            'multiple' => true,
+            'options' => Member\Group::groups(),
+        ]));
 
         if ($values = $form->values()) {
+            data_set($values, 'support_tickets_notifications_submitted_group', json_encode(data_get($values, 'support_tickets_notifications_submitted_group')));
+
             $form->saveAsSettings($values);
         }
 
@@ -105,7 +114,8 @@ class settings extends Controller
         $instanceId = IPSSettings::i()->support_tickets_instance_id;
 
         if ($licenseKey && $instanceId) {
-            License::i()->deactivate($licenseKey, $instanceId);
+            $license = new License();
+            $license->deactivate($licenseKey, $instanceId);
         }
 
         IPSSettings::i()->changeValues([

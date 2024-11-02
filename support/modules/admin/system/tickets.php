@@ -192,7 +192,7 @@ class tickets extends Controller
                     'subnode' => 1,
                     'do' => 'form',
                     'parent' => data_get($row, 'support_tickets_id'),
-                ])->csrf(),
+                ]),
                 'data' => ['ipsDialog' => '', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('reply')],
             ];
 
@@ -202,7 +202,7 @@ class tickets extends Controller
                 'link' => $this->url->setQueryString([
                     'do' => 'view',
                     'id' => data_get($row, 'support_tickets_id'),
-                ])->csrf(),
+                ]),
             ];
 
             $buttons['assign'] = [
@@ -211,7 +211,7 @@ class tickets extends Controller
                 'link' => $this->url->setQueryString([
                     'do' => 'assign',
                     'id' => data_get($row, 'support_tickets_id'),
-                ])->csrf(),
+                ]),
                 'data' => ['ipsDialog' => '', 'ipsDialog-size' => 'narrow', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('support_tickets_assign')],
             ];
 
@@ -221,7 +221,7 @@ class tickets extends Controller
                 'link' => $this->url->setQueryString([
                     'do' => 'form',
                     'id' => data_get($row, 'support_tickets_id'),
-                ])->csrf(),
+                ]),
             ];
 
             $buttons['delete'] = [
@@ -230,11 +230,13 @@ class tickets extends Controller
                 'link' => $this->url->setQueryString([
                     'do' => 'delete',
                     'id' => data_get($row, 'support_tickets_id'),
-                ])->csrf(),
+                ]),
             ];
 
             return $buttons;
         };
+
+        $table->filter = Request::i()->filter ?: 'support_tickets_filter_needing_reply';
 
         $table->filters['support_tickets_filter_assigned'] = ['support_tickets_assigned_member_id=?', Member::loggedIn()->member_id];
         $table->filters['support_tickets_filter_assigned_needing_reply'] = ['support_tickets_assigned_member_id=? AND '.Db::i()->findInSet('support_tickets_status', [TicketStatus::OPEN->value, TicketStatus::NEW->value]), Member::loggedIn()->member_id];
@@ -243,12 +245,13 @@ class tickets extends Controller
         $table->filters['support_tickets_filter_waiting_reply'] = [Db::i()->findInSet('support_tickets_status', [TicketStatus::PENDING->value])];
         $table->filters['support_tickets_filter_hold'] = ['support_tickets_status=?', TicketStatus::ON_HOLD->value];
         $table->filters['support_tickets_filter_solved'] = ['support_tickets_status=?', TicketStatus::SOLVED->value];
+        $table->filters['support_tickets_filter_closed'] = ['support_tickets_status=?', TicketStatus::CLOSED->value];
 
         Output::i()->sidebar['actions']['add'] = [
             'primary' => true,
             'icon' => 'plus',
             'title' => 'add',
-            'link' => $this->url->setQueryString('do', 'form')->csrf(),
+            'link' => $this->url->setQueryString('do', 'form'),
             'data' => [],
         ];
 
@@ -267,6 +270,7 @@ class tickets extends Controller
 
         try {
             $ticket = Ticket::load($id);
+            $member = Member::load($ticket->member_id);
         } catch (\OutOfRangeException $exception) {
             throw new Exception('The ticket you provided could not be found.');
         }
@@ -298,7 +302,7 @@ class tickets extends Controller
             'link' => $this->url->setQueryString([
                 'do' => 'form',
                 'id' => $id,
-            ])->csrf(),
+            ]),
         ];
 
         Output::i()->sidebar['actions']['add'] = [
@@ -312,6 +316,15 @@ class tickets extends Controller
             ]),
             'data' => ['ipsDialog' => '', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('reply')],
         ];
+
+        if ($member->member_id) {
+            Output::i()->sidebar['actions']['member'] = [
+                'icon' => 'user',
+                'title' => 'member',
+                'link' => $member->acpUrl(),
+                'target' => '__blank'
+            ];
+        }
 
         Output::i()->title = Member::loggedIn()->language()->addToStack('support_ticket');
         Output::i()->output = Theme::i()->getTemplate('tickets', 'support', 'admin')->ticketOverview(

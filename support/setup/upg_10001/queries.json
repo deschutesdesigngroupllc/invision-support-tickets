@@ -1,5 +1,5 @@
-[
-    {
+{
+    "1": {
         "method": "createTable",
         "params": [
             {
@@ -93,7 +93,7 @@
             }
         ]
     },
-    {
+    "2": {
         "method": "addColumn",
         "params": [
             "support_tickets",
@@ -111,4 +111,4 @@
             }
         ]
     }
-]
+}

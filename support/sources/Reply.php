@@ -140,7 +140,10 @@ class Reply extends Model
 
         if ($new) {
             $this->created_at = DateTime::create()->getTimestamp();
-            $this->member_id = Member::loggedIn()->member_id;
+
+            if (blank($this->member_id)) {
+                $this->member_id = Member::loggedIn()->member_id;
+            }
         }
 
         $this->updated_at = DateTime::create()->getTimestamp();

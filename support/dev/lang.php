@@ -14,6 +14,8 @@ $lang = [
 
     'module__support_tickets' => 'Support Tickets',
 
+    '__api_support_sendgrid' => 'Sendgrid',
+
     'frontnavigation_support' => 'Support Tickets',
 
     'support_configuration_clear' => 'Clear Data',
@@ -26,15 +28,23 @@ $lang = [
     'support_tickets_settings_license_tab' => 'License',
     'support_tickets_settings_mail_tab' => 'Mail',
     'support_tickets_settings_config_tab' => 'Configuration',
+    'support_tickets_submission' => 'Submissions',
+    'support_tickets_submission_interval' => 'Interval',
+    'support_tickets_submission_interval_none' => 'No limit',
+    'support_tickets_submission_interval_desc' => 'How often are members able to submit tickets? This will help reduce spam and necessary ticket creation.',
     'support_tickets_commerce' => 'Commerce',
     'support_tickets_commerce_enable' => 'Enable',
     'support_tickets_commerce_enable_desc' => 'If you have the Commerce package, enable to allow members to associate support tickets with a recent purchase.',
     'support_tickets_license_key' => 'License Key',
     'support_tickets_license_key_desc' => 'Your support license key.',
+    'support_tickets_instance_id' => 'Instance ID',
     'support_tickets_mailers' => 'Mailers',
     'support_tickets_mailers_desc' => 'Support can integrate with several email providers to expose additional functionality. Choose a provider to get started.',
     'support_tickets_mailers_sendgrid_apikey' => 'Sendgrid API Key',
     'support_tickets_mailers_sendgrid_apikey_desc' => 'Your Sendgrid API key that will allow inbound emails to start support tickets.',
+    'support_tickets_notifications' => 'Notifications',
+    'support_tickets_notifications_submitted_group' => 'Created',
+    'support_tickets_notifications_submitted_group_desc' => 'Send a notification to this group when a support ticket has been created.',
 
     'support_ticket' => 'Ticket',
     'support_ticket_reply' => 'Reply',
@@ -81,7 +91,7 @@ $lang = [
     'support_tickets_view' => 'View',
     'support_tickets_solve' => 'Mark Solved',
     'support_tickets_solve_success' => 'The support ticket has been successfully marked solved.',
-    'support_tickets_solve_confirm' => 'Are you sure you want to mark this support ticket as solve?',
+    'support_tickets_solve_confirm' => 'Are you sure you want to mark this support ticket as solved?',
     'support_tickets_solve_confirm_desc' => 'Please confirm that you wish to mark this support ticket as solved.',
     'support_tickets_close' => 'Close',
     'support_tickets_close_success' => 'The support ticket has been successfully closed.',
@@ -113,10 +123,13 @@ $lang = [
     'support_tickets_filter_waiting_reply' => 'Awaiting Customer Reply',
     'support_tickets_filter_hold' => 'On Hold',
     'support_tickets_filter_solved' => 'Solved',
+    'support_tickets_filter_closed' => 'Closed',
 
     'notifications__support_Ticket' => 'Support Tickets',
     'notifications__support_Ticket_ticket_submitted' => 'Submitted',
     'notifications__support_Ticket_ticket_submitted_desc' => 'Send a notification when a support ticket is submitted.',
+    'notifications__support_Ticket_ticket_created' => 'Created',
+    'notifications__support_Ticket_ticket_created_desc' => 'Send a notification when a support ticket is submitted.',
     'notifications__support_Ticket_ticket_reply' => 'New Reply',
     'notifications__support_Ticket_ticket_reply_desc' => 'Send a notification when a new reply is posted to a support ticket.',
     'notifications__support_Ticket_ticket_solved' => 'Solved or Closed',
@@ -127,6 +140,7 @@ $lang = [
     'notifications__support_Ticket_ticket_assigned_reply_desc' => 'Send a notification when a support ticket that is assigned to you has a new reply.',
 
     'mailsub__support_notification_support_ticket_submitted' => 'Your support ticket was successfully submitted',
+    'mailsub__support_notification_support_ticket_created' => 'A new support ticket was submitted',
     'mailsub__support_notification_support_ticket_solved' => 'Your support ticket was marked solved',
     'mailsub__support_notification_support_ticket_closed' => 'Your support ticket was closed',
     'mailsub__support_notification_support_ticket_reply' => 'A new reply has been added to your support ticket',
@@ -136,6 +150,7 @@ $lang = [
 
     'emailtpl_notification_support_ticket_solved' => 'Support Ticket Solved',
     'emailtpl_notification_support_ticket_submitted' => 'Support Ticket Submitted',
+    'emailtpl_notification_support_ticket_created' => 'Support Ticket Crated',
     'emailtpl_notification_support_ticket_closed' => 'Support Ticket Closed',
     'emailtpl_notification_support_ticket_hold' => 'Support Ticked On-Hold',
     'emailtpl_notification_support_ticket_reply' => 'Support Ticket Reply',
@@ -143,6 +158,7 @@ $lang = [
     'emailtpl_notification_support_ticket_assigned_reply' => 'Support Ticket Assigned Reply',
 
     'support_tickets_notification_ticket_submitted' => 'Your support ticket was successfully submitted.',
+    'support_tickets_notification_ticket_created' => 'A new support ticket was submitted.',
     'support_tickets_notification_ticket_reply' => 'A new reply has been added to your support ticket.',
     'support_tickets_notification_ticket_hold' => 'Your support ticket was placed on hold.',
     'support_tickets_notification_ticket_solved' => 'Your support ticket was marked solved.',
