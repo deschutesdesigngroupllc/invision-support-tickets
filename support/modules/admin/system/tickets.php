@@ -9,6 +9,7 @@ use const IPS\Helpers\Table\SEARCH_NODE;
 use const IPS\Helpers\Table\SEARCH_SELECT;
 
 use Exception;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use IPS\DateTime;
 use IPS\Db;
@@ -20,6 +21,7 @@ use IPS\Member;
 use IPS\Node\Controller;
 use IPS\Output;
 use IPS\Request;
+use IPS\support\Department;
 use IPS\support\Priority;
 use IPS\support\Reply;
 use IPS\support\Severity;
@@ -49,13 +51,33 @@ class tickets extends Controller
 
     protected function manage(): void
     {
+        try {
+            $ticket = Ticket::load(38);
+            $ticket->status = TicketStatus::CLOSED->value;
+            @$ticket->save();
+        } catch (Exception $e) {
+            $ticket = Ticket::load(38);
+            $ticket->status = TicketStatus::NEW->value;
+            $ticket->save();
+        }
+
         $table = new TableDb(Ticket::$databaseTable, Url::internal('app=support&module=system&controller=tickets'));
-        $table->include = ['support_tickets_id', 'support_tickets_subject', 'support_tickets_member_id', 'support_tickets_assigned_member_id', 'support_tickets_status', 'support_tickets_priority', 'support_tickets_severity', 'support_tickets_replies', 'support_tickets_replies_last_at', 'support_tickets_updated_at', 'support_tickets_created_at'];
+        $table->include = ['support_tickets_id', 'support_tickets_subject', 'support_tickets_member_id', 'support_tickets_assigned_member_id', 'support_tickets_status', 'support_tickets_department', 'support_tickets_priority', 'support_tickets_severity', 'support_tickets_replies', 'support_tickets_replies_last_at', 'support_tickets_updated_at', 'support_tickets_created_at'];
         $table->sortBy = $table->sortBy ?: 'support_tickets_created_at';
         $table->sortDirection = $table->sortDirection ?: 'desc';
 
         $table->tableTemplate = [Theme::i()->getTemplate('tables', 'core', 'admin'), 'table'];
         $table->rowsTemplate = [Theme::i()->getTemplate('tables', 'core', 'admin'), 'rows'];
+
+        if (! Member::loggedIn()->hasAcpRestriction('support', 'tickets', 'tickets_all')) {
+            $groups = Member::loggedIn()->groups ?? [];
+
+            $departments = collect(Department::roots(
+                where: [Db::i()->findInSet('support_tickets_departments_groups', Arr::wrap($groups))]
+            ))->keys()->toArray();
+
+            $table->where = [Db::i()->in('support_tickets_department', Arr::wrap($departments))];
+        }
 
         $table->quickSearch = [['support_tickets_subject', 'support_tickets_content'], 'support_tickets_content'];
         $table->simplePagination = true;
@@ -66,6 +88,11 @@ class tickets extends Controller
             'support_tickets_assigned_member_id' => SEARCH_MEMBER,
             'support_tickets_status' => [SEARCH_SELECT, [
                 'options' => collect(TicketStatus::cases())->mapWithKeys(fn (TicketStatus $status) => [$status->value => $status->getLabel()])->toArray(),
+                'zeroVal' => 'any',
+                'multiple' => true,
+            ]],
+            'support_tickets_department' => [SEARCH_NODE, [
+                'class' => Department::class,
                 'zeroVal' => 'any',
                 'multiple' => true,
             ]],
@@ -113,6 +140,19 @@ class tickets extends Controller
                 }
 
                 return $ticket->getStatusBadge();
+            },
+            'support_tickets_department' => function ($value) {
+                if (is_null($value)) {
+                    return '-';
+                }
+
+                try {
+                    $department = Department::load($value);
+                } catch (\OutOfRangeException $exception) {
+                    return '-';
+                }
+
+                return $department->department;
             },
             'support_tickets_priority' => function ($value, $row) {
                 if (is_null($value)) {
@@ -215,6 +255,16 @@ class tickets extends Controller
                 'data' => ['ipsDialog' => '', 'ipsDialog-size' => 'narrow', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('support_tickets_assign')],
             ];
 
+            $buttons['transfer'] = [
+                'icon' => 'arrows-rotate',
+                'title' => 'support_tickets_transfer',
+                'link' => $this->url->setQueryString([
+                    'do' => 'transfer',
+                    'id' => data_get($row, 'support_tickets_id'),
+                ]),
+                'data' => ['ipsDialog' => '', 'ipsDialog-size' => 'narrow', 'ipsDialog-title' => Member::loggedIn()->language()->addToStack('support_tickets_transfer')],
+            ];
+
             $buttons['edit'] = [
                 'icon' => 'pencil',
                 'title' => 'edit',
@@ -238,6 +288,7 @@ class tickets extends Controller
 
         $table->filter = Request::i()->filter ?: 'support_tickets_filter_needing_reply';
 
+        $table->filters['support_tickets_filter_all'] = ['support_tickets_status IS NOT NULL'];
         $table->filters['support_tickets_filter_assigned'] = ['support_tickets_assigned_member_id=?', Member::loggedIn()->member_id];
         $table->filters['support_tickets_filter_assigned_needing_reply'] = ['support_tickets_assigned_member_id=? AND '.Db::i()->findInSet('support_tickets_status', [TicketStatus::OPEN->value, TicketStatus::NEW->value]), Member::loggedIn()->member_id];
         $table->filters['support_tickets_filter_new'] = ['support_tickets_status=?', TicketStatus::NEW->value];
@@ -322,7 +373,7 @@ class tickets extends Controller
                 'icon' => 'user',
                 'title' => 'member',
                 'link' => $member->acpUrl(),
-                'target' => '__blank'
+                'target' => '__blank',
             ];
         }
 
@@ -358,6 +409,38 @@ class tickets extends Controller
             $ticket->save();
 
             Output::i()->redirect(Url::internal('app=support&module=system&controller=tickets'), 'support_tickets_assign_member_success');
+        }
+
+        Output::i()->output = $form;
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function transfer(): void
+    {
+        if (! $id = Request::i()->id) {
+            throw new Exception('Please provide a ticket ID.');
+        }
+
+        try {
+            $ticket = Ticket::load($id);
+        } catch (\OutOfRangeException $exception) {
+            throw new Exception('The ticket you provided could not be found.');
+        }
+
+        $form = new Form(submitLang: 'support_tickets_transfer');
+        $form->class = 'ipsForm--vertical';
+
+        $form->add(new Form\Node('support_tickets_transfer_department', null, true, [
+            'class' => Department::class,
+        ]));
+
+        if ($values = $form->values()) {
+            $ticket->department = data_get($values, 'support_tickets_transfer_department')->id;
+            $ticket->save();
+
+            Output::i()->redirect(Url::internal('app=support&module=system&controller=tickets'), 'support_tickets_transfer_success');
         }
 
         Output::i()->output = $form;

@@ -5,6 +5,7 @@ namespace IPS\support;
 use IPS\Helpers\Form;
 use IPS\Node\Model;
 use IPS\Node\Permissions;
+use IPS\Settings;
 
 /**
  * @property-read string $id;
@@ -57,7 +58,21 @@ HTML;
 
     public function form(Form &$form): void
     {
-        $form->add(new Form\Text('severity', $this->severity ?? '', true));
-        $form->add(new Form\Color('color', $this->color ?? '', true));
+        $form->add(new Form\Text('support_tickets_severities_severity', $this->severity ?? '', true));
+        $form->add(new Form\Color('support_tickets_severities_color', $this->color ?? '', true));
+        $form->add(new Form\YesNo('support_tickets_default_severity', Settings::i()->support_tickets_default_severity === $this->id && ! blank($this->id) ?? false, true));
+    }
+
+    public function formatFormValues(array $values): array
+    {
+        Settings::i()->changeValues([
+            'support_tickets_default_severity' => data_get($values, 'support_tickets_default_severity', false)
+                ? $this->id
+                : null,
+        ]);
+
+        data_forget($values, 'support_tickets_default_severity');
+
+        return parent::formatFormValues($values);
     }
 }

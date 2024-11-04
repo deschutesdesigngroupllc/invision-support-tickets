@@ -56,8 +56,8 @@
                 "length": 255,
                 "decimals": null,
                 "values": null,
-                "allow_null": false,
-                "default": "1",
+                "allow_null": true,
+                "default": null,
                 "comment": "",
                 "unsigned": false,
                 "auto_increment": false
@@ -68,8 +68,8 @@
                 "length": 255,
                 "decimals": null,
                 "values": null,
-                "allow_null": false,
-                "default": "1",
+                "allow_null": true,
+                "default": null,
                 "comment": "",
                 "unsigned": false,
                 "auto_increment": false
@@ -136,6 +136,18 @@
             },
             "support_tickets_purchase_ids": {
                 "name": "support_tickets_purchase_ids",
+                "type": "VARCHAR",
+                "length": 255,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
+            },
+            "support_tickets_department": {
+                "name": "support_tickets_department",
                 "type": "VARCHAR",
                 "length": 255,
                 "decimals": null,
@@ -372,6 +384,71 @@
                 "name": "PRIMARY",
                 "columns": [
                     "support_tickets_replies_id"
+                ],
+                "length": [
+                    null
+                ]
+            }
+        }
+    },
+    "support_tickets_departments": {
+        "name": "support_tickets_departments",
+        "columns": {
+            "support_tickets_departments_id": {
+                "name": "support_tickets_departments_id",
+                "type": "BIGINT",
+                "length": "20",
+                "decimals": null,
+                "values": null,
+                "allow_null": false,
+                "default": 0,
+                "comment": "ID Number",
+                "unsigned": true,
+                "auto_increment": true
+            },
+            "support_tickets_departments_department": {
+                "name": "support_tickets_departments_department",
+                "type": "VARCHAR",
+                "length": 255,
+                "decimals": null,
+                "values": null,
+                "allow_null": false,
+                "default": "",
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
+            },
+            "support_tickets_departments_groups": {
+                "name": "support_tickets_departments_groups",
+                "type": "VARCHAR",
+                "length": 255,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
+            },
+            "support_tickets_departments_order": {
+                "name": "support_tickets_departments_order",
+                "type": "INT",
+                "length": null,
+                "decimals": null,
+                "values": null,
+                "allow_null": false,
+                "default": 0,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
+            }
+        },
+        "indexes": {
+            "PRIMARY": {
+                "type": "primary",
+                "name": "PRIMARY",
+                "columns": [
+                    "support_tickets_departments_id"
                 ],
                 "length": [
                     null

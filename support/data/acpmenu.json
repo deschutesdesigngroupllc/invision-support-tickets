@@ -7,6 +7,13 @@
             "restriction": "tickets_manage",
             "subcontrollers": ""
         },
+        "departments": {
+            "tab": "support",
+            "controller": "departments",
+            "do": "",
+            "restriction": "departments_manage",
+            "subcontrollers": ""
+        },
         "severities": {
             "tab": "support",
             "controller": "severities",

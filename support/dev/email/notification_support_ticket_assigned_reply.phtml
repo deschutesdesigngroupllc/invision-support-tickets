@@ -8,7 +8,7 @@
                 {lang="support_tickets_notification_ticket_assigned_reply"}
             </p>
             <h2 style="font-family: 'Helvetica Neue', helvetica, sans-serif; font-size: 14px; font-weight: 500 !important; margin-top: 8px;">
-                <a href='{$ticket->adminUrl()}' style='text-decoration: none;'>{lang="view_ticket"}</a>
+                <a href='{$ticket?->adminUrl()}' style='text-decoration: none;'>{lang="view_ticket"}</a>
             </h2>
             <div style='font-family: "Helvetica Neue", helvetica, sans-serif; line-height: 22px; margin-top: 5px; margin-bottom: 5px; border-left: 3px solid #8c8c8c; padding-left: 15px; font-size: 14px; margin-left: 15px'>
                 {$email->parseTextForEmail($reply->content, $email->language)|raw}

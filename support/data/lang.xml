@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="support" version="10003">
+ <app key="support" version="10007">
   <word key="__app_support" js="0">Support</word>
   <word key="menutab__support" js="0">Support</word>
   <word key="menutab__support_icon" js="0">headset</word>
@@ -9,6 +9,7 @@
   <word key="menu__support_system_settings" js="0">Settings</word>
   <word key="menu__support_system_severities" js="0">Severities</word>
   <word key="menu__support_system_priorities" js="0">Priorities</word>
+  <word key="menu__support_system_departments" js="0">Departments</word>
   <word key="module__support_tickets" js="0">Support Tickets</word>
   <word key="__api_support_sendgrid" js="0">Sendgrid</word>
   <word key="frontnavigation_support" js="0">Support Tickets</word>
@@ -41,6 +42,7 @@
   <word key="support_ticket" js="0">Ticket</word>
   <word key="support_ticket_reply" js="0">Reply</word>
   <word key="support_ticket_notes" js="0">Notes</word>
+  <word key="support_ticket_notes_none" js="0">No notes added.</word>
   <word key="support_tickets_id" js="0">ID</word>
   <word key="support_tickets_member_id" js="0">Member</word>
   <word key="support_tickets_member_id_desc" js="0">The member who filed the support ticket.</word>
@@ -53,6 +55,8 @@
   <word key="support_tickets_purchase_ids_none" js="0">Does not apply to a purchase.</word>
   <word key="support_tickets_content" js="0">Content</word>
   <word key="support_tickets_content_desc" js="0">Please provide as much detail as possible so that we may best assist you.</word>
+  <word key="support_tickets_department" js="0">Department</word>
+  <word key="support_tickets_department_desc" js="0">The support ticket department.</word>
   <word key="support_tickets_priority" js="0">Priority</word>
   <word key="support_tickets_priority_desc" js="0">The support ticket priority.</word>
   <word key="support_tickets_severity" js="0">Severity</word>
@@ -66,12 +70,35 @@
   <word key="support_tickets_updated_at" js="0">Last Updated At</word>
   <word key="support_tickets_created_at" js="0">Opened</word>
   <word key="support_tickets_replies_content" js="0">Reply</word>
+  <word key="support_tickets_departments_department" js="0">Name</word>
+  <word key="support_tickets_departments_department_desc" js="0">The name of the department.</word>
+  <word key="support_tickets_departments_groups" js="0">Groups</word>
+  <word key="support_tickets_departments_groups_desc" js="0">The assigned groups for the department. If a customer support staff member does not have the ACP permission to see all tickets, they will only see tickets assigned to departments they are in the respectable groups of.</word>
+  <word key="support_tickets_default_department" js="0">Default</word>
+  <word key="support_tickets_default_department_desc" js="0">Enable to make this the default department when creating a new support ticket.</word>
+  <word key="support_tickets_severities_severity" js="0">Severity</word>
+  <word key="support_tickets_severities_color" js="0">Color</word>
+  <word key="support_tickets_default_severity" js="0">Default</word>
+  <word key="support_tickets_default_severity_desc" js="0">Enable to make this the default severity when creating a new support ticket.</word>
+  <word key="support_tickets_priorities_priority" js="0">Priority</word>
+  <word key="support_tickets_priorities_color" js="0">Color</word>
+  <word key="support_tickets_default_priority" js="0">Default</word>
+  <word key="support_tickets_default_priority_desc" js="0">Enable to make this the default priority when creating a new support ticket.</word>
   <word key="r__tickets" js="0">Tickets</word>
   <word key="r__tickets_manage" js="0">Can manage tickets?</word>
+  <word key="r__tickets_all" js="0">Can see all tickets?</word>
   <word key="r__severities" js="0">Severities</word>
   <word key="r__severities_manage" js="0">Can manage severities?</word>
   <word key="r__priorities" js="0">Priorities</word>
   <word key="r__priorities_manage" js="0">Can manage priorities?</word>
+  <word key="r__departments" js="0">Departments</word>
+  <word key="r__departments_manage" js="0">Can manage departments?</word>
+  <word key="support_tickets_severities_perm__label" js="0"></word>
+  <word key="support_tickets_severities_perm__view" js="0">Can use</word>
+  <word key="support_tickets_priorities_perm__label" js="0"></word>
+  <word key="support_tickets_priorities_perm__view" js="0">Can use</word>
+  <word key="support_tickets_departments_perm__label" js="0"></word>
+  <word key="support_tickets_departments_perm__view" js="0">Can use</word>
   <word key="support_tickets" js="0">Support Tickets</word>
   <word key="support_tickets_desc" js="0">A history of your most recent support tickets.</word>
   <word key="support_tickets_new" js="0">New Support Ticket</word>
@@ -80,7 +107,7 @@
   <word key="support_tickets_view" js="0">View</word>
   <word key="support_tickets_solve" js="0">Mark Solved</word>
   <word key="support_tickets_solve_success" js="0">The support ticket has been successfully marked solved.</word>
-  <word key="support_tickets_solve_confirm" js="0">Are you sure you want to mark this support ticket as solve?</word>
+  <word key="support_tickets_solve_confirm" js="0">Are you sure you want to mark this support ticket as solved?</word>
   <word key="support_tickets_solve_confirm_desc" js="0">Please confirm that you wish to mark this support ticket as solved.</word>
   <word key="support_tickets_close" js="0">Close</word>
   <word key="support_tickets_close_success" js="0">The support ticket has been successfully closed.</word>
@@ -96,12 +123,17 @@
   <word key="support_tickets_assign_member" js="0">Member</word>
   <word key="support_tickets_assign_member_desc" js="0">Assign a member to this support ticket.</word>
   <word key="support_tickets_assign_member_success" js="0">The member has been successfully assigned.</word>
+  <word key="support_tickets_transfer" js="0">Transfer</word>
+  <word key="support_tickets_transfer_department" js="0">Department</word>
+  <word key="support_tickets_transfer_department_desc" js="0">The department to transfer the ticket to.</word>
+  <word key="support_tickets_transfer_success" js="0">The ticket has been successfully transferred.</word>
   <word key="support_tickets_status_new" js="0">New</word>
   <word key="support_tickets_status_open" js="0">Open</word>
   <word key="support_tickets_status_pending" js="0">Pending</word>
   <word key="support_tickets_status_on_hold" js="0">On Hold</word>
   <word key="support_tickets_status_solved" js="0">Solved</word>
   <word key="support_tickets_status_closed" js="0">Closed</word>
+  <word key="support_tickets_filter_all" js="0">All</word>
   <word key="support_tickets_filter_assigned" js="0">Assigned To Me</word>
   <word key="support_tickets_filter_assigned_needing_reply" js="0"><![CDATA[Assigned To Me & Needing Reply]]></word>
   <word key="support_tickets_filter_new" js="0">New</word>

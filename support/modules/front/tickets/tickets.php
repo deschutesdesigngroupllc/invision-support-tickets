@@ -12,6 +12,7 @@ use IPS\nexus\Purchase;
 use IPS\Output;
 use IPS\Request;
 use IPS\Settings;
+use IPS\support\Department;
 use IPS\support\License;
 use IPS\support\Priority;
 use IPS\support\Reply;
@@ -35,7 +36,7 @@ class tickets extends Controller
      */
     public function execute(): void
     {
-        $license = new License();
+        $license = new License;
 
         if (! $license->active()) {
             throw new Exception('The support application is not active.');
@@ -146,10 +147,13 @@ class tickets extends Controller
             'key' => 'Ticket',
             'autoSaveKey' => 'support_ticket',
         ]));
-        $form->add(new Form\Node('support_tickets_priority', null, true, [
+        $form->add(new Form\Node('support_tickets_department', Settings::i()->support_tickets_default_department ?? null, true, [
+            'class' => Department::class,
+        ]));
+        $form->add(new Form\Node('support_tickets_priority', Settings::i()->support_tickets_default_priority ?? null, true, [
             'class' => Priority::class,
         ]));
-        $form->add(new Form\Node('support_tickets_severity', null, true, [
+        $form->add(new Form\Node('support_tickets_severity', Settings::i()->support_tickets_default_severity ?? null, true, [
             'class' => Severity::class,
         ]));
 
@@ -157,6 +161,7 @@ class tickets extends Controller
             $ticket = new Ticket;
             $ticket->subject = data_get($values, 'support_tickets_subject');
             $ticket->content = data_get($values, 'support_tickets_content');
+            $ticket->department = data_get($values, 'support_tickets_department')->id;
             $ticket->priority = data_get($values, 'support_tickets_priority')->id;
             $ticket->severity = data_get($values, 'support_tickets_severity')->id;
             $ticket->status = TicketStatus::NEW->value;

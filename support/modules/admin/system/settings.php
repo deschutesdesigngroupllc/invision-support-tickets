@@ -43,7 +43,7 @@ class settings extends Controller
                 return;
             }
 
-            $license = new License();
+            $license = new License;
             $result = $license->activate($value);
 
             if (! $result->successful()) {
@@ -73,7 +73,7 @@ class settings extends Controller
         $form->add(new Form\Interval('support_tickets_submission_interval', IPSSettings::i()->support_tickets_submission_interval ?? 0, false, [
             'valueAs' => Form\Interval::MINUTES,
             'unlimited' => 0,
-            'unlimitedLang' => 'support_tickets_submission_interval_none'
+            'unlimitedLang' => 'support_tickets_submission_interval_none',
         ]));
         $form->addHeader('support_tickets_commerce');
         $form->add(new Form\YesNo('support_tickets_commerce_enable', IPSSettings::i()->support_tickets_commerce_enable ?? false, false));
@@ -114,7 +114,7 @@ class settings extends Controller
         $instanceId = IPSSettings::i()->support_tickets_instance_id;
 
         if ($licenseKey && $instanceId) {
-            $license = new License();
+            $license = new License;
             $license->deactivate($licenseKey, $instanceId);
         }
 

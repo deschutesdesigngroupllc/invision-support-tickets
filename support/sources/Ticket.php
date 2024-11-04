@@ -19,6 +19,7 @@ use IPS\Patterns\ActiveRecordIterator;
 use IPS\Settings;
 use IPS\support\sources\Enums\TicketStatus;
 use IPS\Theme;
+use OutOfRangeException;
 
 /**
  * @property-read string $id
@@ -28,6 +29,7 @@ use IPS\Theme;
  * @property string $content
  * @property string $notes
  * @property string $status
+ * @property string $department
  * @property string $priority
  * @property string $severity
  * @property string $purchase_ids
@@ -88,10 +90,13 @@ class Ticket extends Model
         $form->add(new Form\Select('support_tickets_status', $this->status ?? 'new', true, [
             'options' => collect(TicketStatus::cases())->mapWithKeys(fn (TicketStatus $status) => [$status->value => $status->getLabel()])->toArray(),
         ]));
-        $form->add(new Form\Node('support_tickets_priority', $this->priority ?? null, true, [
+        $form->add(new Form\Node('support_tickets_department', $this->department ?? Settings::i()->support_tickets_default_department ?? null, true, [
+            'class' => Department::class,
+        ]));
+        $form->add(new Form\Node('support_tickets_priority', $this->priority ?? Settings::i()->support_tickets_default_priority ?? null, true, [
             'class' => Priority::class,
         ]));
-        $form->add(new Form\Node('support_tickets_severity', $this->severity ?? null, true, [
+        $form->add(new Form\Node('support_tickets_severity', $this->severity ?? Settings::i()->support_tickets_default_severity ?? null, true, [
             'class' => Severity::class,
         ]));
         $form->add(new Form\Member('support_tickets_member_id', $this->member_id ? Member::load($this->member_id) : null, true));
@@ -107,6 +112,11 @@ class Ticket extends Model
 
     public function formatFormValues(array $values): array
     {
+        $department = data_get($values, 'support_tickets_department');
+        if (filled($department) && $department instanceof Department) {
+            data_set($values, 'support_tickets_department', $department->id);
+        }
+
         $priority = data_get($values, 'support_tickets_priority');
         if (filled($priority) && $priority instanceof Priority) {
             data_set($values, 'support_tickets_priority', $priority->id);
@@ -304,7 +314,7 @@ class Ticket extends Model
         return collect(json_decode($this->purchase_ids, true) ?? [])->mapWithKeys(function ($id) {
             try {
                 $purchase = Purchase::load($id);
-            } catch (\OutOfRangeException $exception) {
+            } catch (OutOfRangeException $exception) {
                 return [];
             }
 
@@ -313,14 +323,14 @@ class Ticket extends Model
 
                 $frontUrl = $invoice->url();
                 $adminUrl = $invoice->acpUrl();
-            } catch (\OutOfRangeException $exception) {
+            } catch (OutOfRangeException $exception) {
                 $invoice = null;
             }
 
             return [$id => [
                 'name' => Ticket::getPurchaseName($purchase),
                 'front_invoice_url' => $frontUrl ?? null,
-                'admin_invoice_url' => $adminUrl ?? null
+                'admin_invoice_url' => $adminUrl ?? null,
             ]];
         })->toArray();
     }
@@ -331,7 +341,7 @@ class Ticket extends Model
             $purchase = $id instanceof Purchase
                 ? $id
                 : Purchase::load($id);
-        } catch (\OutOfRangeException $exception) {
+        } catch (OutOfRangeException $exception) {
             return '-';
         }
 
@@ -351,7 +361,8 @@ class Ticket extends Model
 
         return Theme::i()->getTemplate('global', 'support', 'global')->ticketBadge(
             badgeType: $status->getBadge(),
-            name: $status->getLabel($location)
+            name: $status->getLabel($location),
+            style: 'text-wrap: nowrap'
         );
     }
 
@@ -360,16 +371,16 @@ class Ticket extends Model
      */
     public function getPriorityBadge(): string
     {
-        try {
-            $priority = Priority::load($this->priority);
-        } catch (\OutOfRangeException $exception) {
+        $priority = $this->priority();
+
+        if (blank($priority)) {
             return '-';
         }
 
         return Theme::i()->getTemplate('global', 'support', 'global')->ticketBadge(
             badgeType: null,
             name: $priority->priority,
-            style: "background-color: $priority->color; color: #ffffff"
+            style: "background-color: $priority->color; color: #ffffff; text-wrap: nowrap;"
         );
     }
 
@@ -378,21 +389,78 @@ class Ticket extends Model
      */
     public function getSeverityBadge(): string
     {
-        try {
-            $severity = Severity::load($this->severity);
-        } catch (\OutOfRangeException $exception) {
+        $severity = $this->severity();
+
+        if (blank($severity)) {
             return '-';
         }
 
         return Theme::i()->getTemplate('global', 'support', 'global')->ticketBadge(
             badgeType: null,
             name: $severity->severity,
-            style: "background-color: $severity->color; color: #ffffff"
+            style: "background-color: $severity->color; color: #ffffff; text-wrap: nowrap;"
         );
     }
 
     public function latestReply(): ?Reply
     {
         return collect($this->children())->last();
+    }
+
+    public function staff(): ?Member
+    {
+        if (blank($this->assigned_member_id)) {
+            return null;
+        }
+
+        return Member::load($this->assigned_member_id);
+    }
+
+    public function customer(): ?Member
+    {
+        if (blank($this->member_id)) {
+            return null;
+        }
+
+        return Member::load($this->member_id);
+    }
+
+    public function department(): ?Department
+    {
+        if (blank($this->department)) {
+            return null;
+        }
+
+        try {
+            return Department::load($this->department);
+        } catch (OutOfRangeException $exception) {
+            return null;
+        }
+    }
+
+    public function severity(): ?Severity
+    {
+        if (blank($this->severity)) {
+            return null;
+        }
+
+        try {
+            return Severity::load($this->severity);
+        } catch (OutOfRangeException $exception) {
+            return null;
+        }
+    }
+
+    public function priority(): ?Priority
+    {
+        if (blank($this->priority)) {
+            return null;
+        }
+
+        try {
+            return Priority::load($this->priority);
+        } catch (OutOfRangeException $exception) {
+            return null;
+        }
     }
 }

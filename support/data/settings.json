@@ -4,6 +4,18 @@
         "default": "false"
     },
     {
+        "key": "support_tickets_default_department",
+        "default": ""
+    },
+    {
+        "key": "support_tickets_default_priority",
+        "default": ""
+    },
+    {
+        "key": "support_tickets_default_severity",
+        "default": ""
+    },
+    {
         "key": "support_tickets_instance_id",
         "default": ""
     },

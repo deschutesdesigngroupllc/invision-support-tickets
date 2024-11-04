@@ -11,6 +11,7 @@ $lang = [
     'menu__support_system_settings' => 'Settings',
     'menu__support_system_severities' => 'Severities',
     'menu__support_system_priorities' => 'Priorities',
+    'menu__support_system_departments' => 'Departments',
 
     'module__support_tickets' => 'Support Tickets',
 
@@ -49,6 +50,7 @@ $lang = [
     'support_ticket' => 'Ticket',
     'support_ticket_reply' => 'Reply',
     'support_ticket_notes' => 'Notes',
+    'support_ticket_notes_none' => 'No notes added.',
     'support_tickets_id' => 'ID',
     'support_tickets_member_id' => 'Member',
     'support_tickets_member_id_desc' => 'The member who filed the support ticket.',
@@ -61,6 +63,8 @@ $lang = [
     'support_tickets_purchase_ids_none' => 'Does not apply to a purchase.',
     'support_tickets_content' => 'Content',
     'support_tickets_content_desc' => 'Please provide as much detail as possible so that we may best assist you.',
+    'support_tickets_department' => 'Department',
+    'support_tickets_department_desc' => 'The support ticket department.',
     'support_tickets_priority' => 'Priority',
     'support_tickets_priority_desc' => 'The support ticket priority.',
     'support_tickets_severity' => 'Severity',
@@ -73,15 +77,41 @@ $lang = [
     'support_tickets_replies_last_at' => 'Last Reply',
     'support_tickets_updated_at' => 'Last Updated At',
     'support_tickets_created_at' => 'Opened',
-
     'support_tickets_replies_content' => 'Reply',
+
+    'support_tickets_departments_department' => 'Name',
+    'support_tickets_departments_department_desc' => 'The name of the department.',
+    'support_tickets_departments_groups' => 'Groups',
+    'support_tickets_departments_groups_desc' => 'The assigned groups for the department. If a customer support staff member does not have the ACP permission to see all tickets, they will only see tickets assigned to departments they are in the respectable groups of.',
+    'support_tickets_default_department' => 'Default',
+    'support_tickets_default_department_desc' => 'Enable to make this the default department when creating a new support ticket.',
+
+    'support_tickets_severities_severity' => 'Severity',
+    'support_tickets_severities_color' => 'Color',
+    'support_tickets_default_severity' => 'Default',
+    'support_tickets_default_severity_desc' => 'Enable to make this the default severity when creating a new support ticket.',
+
+    'support_tickets_priorities_priority' => 'Priority',
+    'support_tickets_priorities_color' => 'Color',
+    'support_tickets_default_priority' => 'Default',
+    'support_tickets_default_priority_desc' => 'Enable to make this the default priority when creating a new support ticket.',
 
     'r__tickets' => 'Tickets',
     'r__tickets_manage' => 'Can manage tickets?',
+    'r__tickets_all' => 'Can see all tickets?',
     'r__severities' => 'Severities',
     'r__severities_manage' => 'Can manage severities?',
     'r__priorities' => 'Priorities',
     'r__priorities_manage' => 'Can manage priorities?',
+    'r__departments' => 'Departments',
+    'r__departments_manage' => 'Can manage departments?',
+
+    'support_tickets_severities_perm__label' => '',
+    'support_tickets_severities_perm__view' => 'Can use',
+    'support_tickets_priorities_perm__label' => '',
+    'support_tickets_priorities_perm__view' => 'Can use',
+    'support_tickets_departments_perm__label' => '',
+    'support_tickets_departments_perm__view' => 'Can use',
 
     'support_tickets' => 'Support Tickets',
     'support_tickets_desc' => 'A history of your most recent support tickets.',
@@ -109,6 +139,11 @@ $lang = [
     'support_tickets_assign_member_desc' => 'Assign a member to this support ticket.',
     'support_tickets_assign_member_success' => 'The member has been successfully assigned.',
 
+    'support_tickets_transfer' => 'Transfer',
+    'support_tickets_transfer_department' => 'Department',
+    'support_tickets_transfer_department_desc' => 'The department to transfer the ticket to.',
+    'support_tickets_transfer_success' => 'The ticket has been successfully transferred.',
+
     'support_tickets_status_new' => 'New',
     'support_tickets_status_open' => 'Open',
     'support_tickets_status_pending' => 'Pending',
@@ -116,6 +151,7 @@ $lang = [
     'support_tickets_status_solved' => 'Solved',
     'support_tickets_status_closed' => 'Closed',
 
+    'support_tickets_filter_all' => 'All',
     'support_tickets_filter_assigned' => 'Assigned To Me',
     'support_tickets_filter_assigned_needing_reply' => 'Assigned To Me & Needing Reply',
     'support_tickets_filter_new' => 'New',

@@ -86,7 +86,7 @@ class Ticket extends NotificationsAbstract
 
         return [
             'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_submitted'),
-            'url' => $item->url(),
+            'url' => optional($item)->url(),
             'content' => $item->content,
             'author' => MemberClass::load($item->member_id),
         ];
@@ -99,7 +99,7 @@ class Ticket extends NotificationsAbstract
 
         return [
             'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_created'),
-            'url' => $item->adminUrl(),
+            'url' => optional($item)->adminUrl(),
             'content' => $item->content,
             'author' => MemberClass::load($item->member_id),
         ];
@@ -112,7 +112,7 @@ class Ticket extends NotificationsAbstract
 
         return [
             'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_reply'),
-            'url' => $item->url(),
+            'url' => optional($item)->url(),
             'content' => $item->content,
             'author' => MemberClass::load($item->member_id),
         ];
@@ -125,7 +125,7 @@ class Ticket extends NotificationsAbstract
 
         return [
             'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_closed'),
-            'url' => $item->url(),
+            'url' => optional($item)->url(),
             'content' => $item->content,
             'author' => MemberClass::load($item->member_id),
         ];
@@ -138,7 +138,7 @@ class Ticket extends NotificationsAbstract
 
         return [
             'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_hold'),
-            'url' => $item->url(),
+            'url' => optional($item)->url(),
             'content' => $item->content,
             'author' => MemberClass::load($item->member_id),
         ];
@@ -151,7 +151,7 @@ class Ticket extends NotificationsAbstract
 
         return [
             'title' => MemberClass::load($item->member_id)->language()->addToStack('support_tickets_notification_ticket_solved'),
-            'url' => $item->url(),
+            'url' => optional($item)->url(),
             'content' => $item->content,
             'author' => MemberClass::load($item->member_id),
         ];
@@ -164,7 +164,7 @@ class Ticket extends NotificationsAbstract
 
         return [
             'title' => MemberClass::load($item->assigned_member_id)->language()->addToStack('support_tickets_notification_ticket_assigned'),
-            'url' => $item->adminUrl(),
+            'url' => optional($item)->adminUrl(),
             'content' => $item->content,
             'author' => MemberClass::loggedIn(),
         ];
@@ -177,7 +177,7 @@ class Ticket extends NotificationsAbstract
 
         return [
             'title' => MemberClass::load($item->assigned_member_id)->language()->addToStack('support_tickets_notification_ticket_assigned_reply'),
-            'url' => $item->adminUrl(),
+            'url' => optional($item)->adminUrl(),
             'content' => $item->content,
             'author' => MemberClass::load($item->member_id),
         ];

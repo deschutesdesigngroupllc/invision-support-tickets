@@ -1,7 +1,7 @@
 <ips:template parameters="$table, $ticket" />
 
 <div class="ipsSpanGrid">
-    <div class="ipsSpanGrid__6">
+    <div class="ipsSpanGrid__8">
         <div class="ipsBox">
             <div class="ipsBox__header i-flex i-justify-content_space-between i-align-items_center">
                 <div>
@@ -13,19 +13,15 @@
                 <div class="ipsSpanGrid">
                     <div class="ipsSpanGrid__6 i-flex i-flex-direction_column i-gap_2">
                         <div>
-                            <h3 class="i-font-weight_600 i-color_hard i-font-size_2">Subject</h3>
-                            <p>{$ticket->subject}</p>
+                            <h3 class="i-font-weight_600 i-color_hard i-font-size_2">Opened</h3>
+                            <p>{datetime="$ticket->created_at"}</p>
                         </div>
                         <div>
                             <h3 class="i-font-weight_600 i-color_hard i-font-size_2">Last Updated At</h3>
                             <p>{datetime="$ticket->updated_at"}</p>
                         </div>
-                        <div>
-                            <h3 class="i-font-weight_600 i-color_hard i-font-size_2">Opened</h3>
-                            <p>{datetime="$ticket->created_at"}</p>
-                        </div>
                     </div>
-                    <div class="ipsSpanGrid__6 i-flex i-flex-direction_column i-gap_2">
+                    <div class="ipsSpanGrid__3 i-flex i-flex-direction_column i-gap_2">
                         <div>
                             <h3 class="i-font-weight_600 i-color_hard i-font-size_2">Priority</h3>
                             {badge="$ticket" priority="true"}
@@ -34,9 +30,21 @@
                             <h3 class="i-font-weight_600 i-color_hard i-font-size_2">Severity</h3>
                             {badge="$ticket" severity="true"}
                         </div>
+                    </div>
+                    <div class="ipsSpanGrid__3 i-flex i-flex-direction_column i-gap_2">
+                        <div>
+                            <h3 class="i-font-weight_600 i-color_hard i-font-size_2">Department</h3>
+                            {$ticket->department()?->department}
+                        </div>
                         <div>
                             <h3 class="i-font-weight_600 i-color_hard i-font-size_2">Author</h3>
                             <p>{member="link()" id="$ticket->member_id" raw="true"}</p>
+                        </div>
+                    </div>
+                    <div class="ipsSpanGrid__12 i-flex i-flex-direction_column i-gap_2">
+                        <div>
+                            <h3 class="i-font-weight_600 i-color_hard i-font-size_2">Subject</h3>
+                            <p>{$ticket->subject}</p>
                         </div>
                     </div>
                     <div class="ipsSpanGrid__12 i-flex i-flex-direction_column i-gap_2">
@@ -49,13 +57,21 @@
             </div>
         </div>
     </div>
-    <div class="ipsSpanGrid__6">
+    <div class="ipsSpanGrid__4">
         <div class="ipsBox">
             <div class="ipsBox__header ">
                 {lang="support_ticket_notes"}
             </div>
-            <div class="i-color_contrast i-padding_2 i-text-align_start">
-                {$ticket->notes|raw}
+            <div class="i-padding_2 i-text-align_start">
+                {{if filled($ticket->notes)}}
+                    <div class="i-color_contrast">
+                        {$ticket->notes|raw}
+                    </div>
+                {{else}}
+                    <div class="i-color_soft">
+                        {lang="support_ticket_notes_none"}
+                    </div>
+                {{endif}}
             </div>
         </div>
     </div>

@@ -11,18 +11,18 @@
         </div>
         <div class="ipsSpanGrid__4 i-justify-content_end i-flex i-align-items_center i-gap_1">
             {{if $ticket->canReply()}}
-                <a href='{url="app=support&module=tickets&controller=tickets&do=reply&id={$ticket->id}"}' class="ipsButton ipsButton--primary" data-ipsDialog data-ipsDialog-title="{lang="support_ticket_reply"}">{lang="support_ticket_reply"}</a>
+                <a href='{url="app=support&module=tickets&controller=tickets&do=reply&id={$ticket->id}"}' class="ipsButton ipsButton--primary" style="text-wrap: nowrap;" data-ipsDialog data-ipsDialog-title="{lang="support_ticket_reply"}">{lang="support_ticket_reply"}</a>
             {{endif}}
             {{if $ticket->canClose()}}
-                <a href='{url="app=support&module=tickets&controller=tickets&do=close&id={$ticket->id}"}' class="ipsButton ipsButton--secondary">{lang="support_tickets_close"}</a>
+                <a href='{url="app=support&module=tickets&controller=tickets&do=close&id={$ticket->id}"}' class="ipsButton ipsButton--secondary" style="text-wrap: nowrap;">{lang="support_tickets_close"}</a>
             {{endif}}
             {{if $ticket->canSolve()}}
-                <a href='{url="app=support&module=tickets&controller=tickets&do=solve&id={$ticket->id}"}' class="ipsButton ipsButton--positive">{lang="support_tickets_solve"}</a>
+                <a href='{url="app=support&module=tickets&controller=tickets&do=solve&id={$ticket->id}"}' class="ipsButton ipsButton--positive" style="text-wrap: nowrap;">{lang="support_tickets_solve"}</a>
             {{endif}}
             {{if $ticket->canReopen()}}
-                <a href='{url="app=support&module=tickets&controller=tickets&do=reopen&id={$ticket->id}"}' class="ipsButton ipsButton--soft">{lang="support_tickets_reopen"}</a>
+                <a href='{url="app=support&module=tickets&controller=tickets&do=reopen&id={$ticket->id}"}' class="ipsButton ipsButton--soft" style="text-wrap: nowrap;">{lang="support_tickets_reopen"}</a>
             {{endif}}
-                <a href='{url="app=support&module=tickets&controller=tickets&do=delete&id={$ticket->id}"}' class="ipsButton ipsButton--icon" title="Delete" data-ipsTooltip><i class="fa-solid fa-times-circle"></i></a>
+                <a href='{url="app=support&module=tickets&controller=tickets&do=delete&id={$ticket->id}"}' class="ipsButton ipsButton--icon" style="text-wrap: nowrap;" title="Delete" data-ipsTooltip><i class="fa-solid fa-times-circle"></i></a>
         </div>
     </div>
 
@@ -40,6 +40,12 @@
                 <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_ticket"}</div>
                 <div class="i-color_soft">
                     {$ticket->content|raw}
+                </div>
+            </div>
+            <div>
+                <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_department"}</div>
+                <div class="i-color_soft">
+                    {$ticket->department()?->department}
                 </div>
             </div>
             <div>
@@ -104,9 +110,12 @@
                         <div class="ipsEntry__meta">
                             {datetime="$reply->created_at"}
                         </div>
-                        <div class="ipsRichText ipsRichText--user">
+                        <div data-ips-hook="postContent" class="ipsRichText ipsRichText--user">
                             {$reply->content|raw}
                         </div>
+                        {{if $reply->author()->signature AND trim( $reply->author()->signature )}}
+                            {template="signature" group="global" app="core" params="$reply->author()"}
+                        {{endif}}
                     </div>
                 </div>
             </article>

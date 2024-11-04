@@ -2,10 +2,12 @@
 
 namespace IPS\support\sources\Parsers;
 
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\HigherOrderTapProxy;
 use Illuminate\Support\Optional;
 use IPS\Member;
+use IPS\Settings;
 use IPS\support\Reply;
 use IPS\support\sources\Contracts\InboundEmailParserContract;
 use IPS\support\sources\Enums\TicketStatus;
@@ -41,6 +43,15 @@ class Sendgrid implements InboundEmailParserContract
         });
     }
 
+    public static function validate(Request $request): bool
+    {
+        return $request->has([
+            'subject',
+            'text',
+            'from',
+        ]);
+    }
+
     public function toReply(): Reply
     {
         $reply = new Reply;
@@ -51,12 +62,18 @@ class Sendgrid implements InboundEmailParserContract
         return $reply;
     }
 
-    public function toTicket(): Ticket
+    /**
+     * @throws Exception
+     */
+    public function toTicket(string|int|null $departmentId = null, string|int|null $priorityId = null, string|int|null $severityId = null): Ticket
     {
         $ticket = new Ticket;
         $ticket->subject = $this->subject;
         $ticket->content = $this->content;
         $ticket->member_id = $this->member->member_id;
+        $ticket->department = $departmentId ?? Settings::i()->support_tickets_default_department ?? null;
+        $ticket->priority = $priorityId ?? Settings::i()->support_tickets_default_priority ?? null;
+        $ticket->severity = $severityId ?? Settings::i()->support_tickets_default_severity ?? null;
         $ticket->status = TicketStatus::NEW->value;
         $ticket->save();
 
