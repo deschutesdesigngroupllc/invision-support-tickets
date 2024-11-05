@@ -8,6 +8,7 @@ use const IPS\Helpers\Table\SEARCH_MEMBER;
 use const IPS\Helpers\Table\SEARCH_NODE;
 use const IPS\Helpers\Table\SEARCH_SELECT;
 
+use ErrorException;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -49,18 +50,11 @@ class tickets extends Controller
         parent::execute();
     }
 
+    /**
+     * @throws ErrorException
+     */
     protected function manage(): void
     {
-        try {
-            $ticket = Ticket::load(38);
-            $ticket->status = TicketStatus::CLOSED->value;
-            @$ticket->save();
-        } catch (Exception $e) {
-            $ticket = Ticket::load(38);
-            $ticket->status = TicketStatus::NEW->value;
-            $ticket->save();
-        }
-
         $table = new TableDb(Ticket::$databaseTable, Url::internal('app=support&module=system&controller=tickets'));
         $table->include = ['support_tickets_id', 'support_tickets_subject', 'support_tickets_member_id', 'support_tickets_assigned_member_id', 'support_tickets_status', 'support_tickets_department', 'support_tickets_priority', 'support_tickets_severity', 'support_tickets_replies', 'support_tickets_replies_last_at', 'support_tickets_updated_at', 'support_tickets_created_at'];
         $table->sortBy = $table->sortBy ?: 'support_tickets_created_at';
@@ -141,18 +135,18 @@ class tickets extends Controller
 
                 return $ticket->getStatusBadge();
             },
-            'support_tickets_department' => function ($value) {
+            'support_tickets_department' => function ($value, $row) {
                 if (is_null($value)) {
                     return '-';
                 }
 
                 try {
-                    $department = Department::load($value);
+                    $ticket = Ticket::load(data_get($row, 'support_tickets_id'));
                 } catch (\OutOfRangeException $exception) {
                     return '-';
                 }
 
-                return $department->department;
+                return $ticket->department()->department ?? '-';
             },
             'support_tickets_priority' => function ($value, $row) {
                 if (is_null($value)) {

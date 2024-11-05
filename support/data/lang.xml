@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="support" version="10007">
+ <app key="support" version="10009">
   <word key="__app_support" js="0">Support</word>
   <word key="menutab__support" js="0">Support</word>
   <word key="menutab__support_icon" js="0">headset</word>
@@ -25,7 +25,7 @@
   <word key="support_tickets_submission" js="0">Submissions</word>
   <word key="support_tickets_submission_interval" js="0">Interval</word>
   <word key="support_tickets_submission_interval_none" js="0">No limit</word>
-  <word key="support_tickets_submission_interval_desc" js="0">How often are members able to submit tickets? This will help reduce spam and necessary ticket creation.</word>
+  <word key="support_tickets_submission_interval_desc" js="0">How often are members able to submit support tickets? This will help reduce spam and unnecessary support ticket creation.</word>
   <word key="support_tickets_commerce" js="0">Commerce</word>
   <word key="support_tickets_commerce_enable" js="0">Enable</word>
   <word key="support_tickets_commerce_enable_desc" js="0">If you have the Commerce package, enable to allow members to associate support tickets with a recent purchase.</word>
@@ -49,7 +49,7 @@
   <word key="support_tickets_assigned_member_id" js="0">Assigned To</word>
   <word key="support_tickets_assigned_member_id_desc" js="0">The member responsible for resolving the support ticket.</word>
   <word key="support_tickets_subject" js="0">Subject</word>
-  <word key="support_tickets_subject_desc" js="0">A brief overview of the ticket details</word>
+  <word key="support_tickets_subject_desc" js="0">A brief overview of the support ticket details</word>
   <word key="support_tickets_purchase_ids" js="0">Purchases</word>
   <word key="support_tickets_purchase_ids_desc" js="0">(Optional) Select the purchases this support ticket is regarding.</word>
   <word key="support_tickets_purchase_ids_none" js="0">Does not apply to a purchase.</word>
@@ -70,12 +70,18 @@
   <word key="support_tickets_updated_at" js="0">Last Updated At</word>
   <word key="support_tickets_created_at" js="0">Opened</word>
   <word key="support_tickets_replies_content" js="0">Reply</word>
+  <word key="support_tickets_departments_config" js="0">Configuration</word>
   <word key="support_tickets_departments_department" js="0">Name</word>
   <word key="support_tickets_departments_department_desc" js="0">The name of the department.</word>
   <word key="support_tickets_departments_groups" js="0">Groups</word>
   <word key="support_tickets_departments_groups_desc" js="0">The assigned groups for the department. If a customer support staff member does not have the ACP permission to see all tickets, they will only see tickets assigned to departments they are in the respectable groups of.</word>
   <word key="support_tickets_default_department" js="0">Default</word>
   <word key="support_tickets_default_department_desc" js="0">Enable to make this the default department when creating a new support ticket.</word>
+  <word key="support_tickets_departments_replies" js="0">Replies</word>
+  <word key="support_tickets_departments_start_reply" js="0">Start Reply</word>
+  <word key="support_tickets_departments_start_reply_desc" js="0">Automatically reply with a preset message when a new support ticket is created in this department.</word>
+  <word key="support_tickets_departments_auto_reply_member_id" js="0">Auto Reply Member</word>
+  <word key="support_tickets_departments_auto_reply_member_id_desc" js="0">When an automatic reply is sent from this department, use this member as the author.</word>
   <word key="support_tickets_severities_severity" js="0">Severity</word>
   <word key="support_tickets_severities_color" js="0">Color</word>
   <word key="support_tickets_default_severity" js="0">Default</word>
@@ -85,8 +91,8 @@
   <word key="support_tickets_default_priority" js="0">Default</word>
   <word key="support_tickets_default_priority_desc" js="0">Enable to make this the default priority when creating a new support ticket.</word>
   <word key="r__tickets" js="0">Tickets</word>
-  <word key="r__tickets_manage" js="0">Can manage tickets?</word>
-  <word key="r__tickets_all" js="0">Can see all tickets?</word>
+  <word key="r__tickets_manage" js="0">Can manage support tickets?</word>
+  <word key="r__tickets_all" js="0">Can see all support tickets?</word>
   <word key="r__severities" js="0">Severities</word>
   <word key="r__severities_manage" js="0">Can manage severities?</word>
   <word key="r__priorities" js="0">Priorities</word>
@@ -126,7 +132,7 @@
   <word key="support_tickets_transfer" js="0">Transfer</word>
   <word key="support_tickets_transfer_department" js="0">Department</word>
   <word key="support_tickets_transfer_department_desc" js="0">The department to transfer the ticket to.</word>
-  <word key="support_tickets_transfer_success" js="0">The ticket has been successfully transferred.</word>
+  <word key="support_tickets_transfer_success" js="0">The support ticket has been successfully transferred.</word>
   <word key="support_tickets_status_new" js="0">New</word>
   <word key="support_tickets_status_open" js="0">Open</word>
   <word key="support_tickets_status_pending" js="0">Pending</word>

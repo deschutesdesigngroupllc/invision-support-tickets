@@ -15,9 +15,9 @@ use IPS\Settings;
 use IPS\support\Department;
 use IPS\support\License;
 use IPS\support\Priority;
-use IPS\support\Reply;
 use IPS\support\Severity;
-use IPS\support\sources\Enums\TicketStatus;
+use IPS\support\sources\Actions\CreateReply;
+use IPS\support\sources\Actions\CreateTicket;
 use IPS\support\Ticket;
 use IPS\Theme;
 
@@ -66,12 +66,16 @@ class tickets extends Controller
     {
         if (! $id = Request::i()->id) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         Output::i()->breadcrumb[] = [$ticket->url(), Member::loggedIn()->language()->addToStack('support_ticket')];
@@ -89,12 +93,16 @@ class tickets extends Controller
     {
         if (! $id = Request::i()->id) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         $form = new Form(submitLang: 'submit');
@@ -106,13 +114,9 @@ class tickets extends Controller
         ]));
 
         if ($values = $form->values()) {
-            $ticket->status = TicketStatus::OPEN->value;
-            $ticket->save();
-
-            $reply = new Reply;
-            $reply->ticket_id = $ticket->id;
-            $reply->content = data_get($values, 'support_tickets_replies_content');
-            $reply->save();
+            CreateReply::handle($ticket, [
+                'content' => data_get($values, 'support_tickets_replies_content'),
+            ]);
 
             Output::i()->redirect($ticket->url(), 'support_tickets_reply_success');
         }
@@ -158,20 +162,20 @@ class tickets extends Controller
         ]));
 
         if ($values = $form->values()) {
-            $ticket = new Ticket;
-            $ticket->subject = data_get($values, 'support_tickets_subject');
-            $ticket->content = data_get($values, 'support_tickets_content');
-            $ticket->department = data_get($values, 'support_tickets_department')->id;
-            $ticket->priority = data_get($values, 'support_tickets_priority')->id;
-            $ticket->severity = data_get($values, 'support_tickets_severity')->id;
-            $ticket->status = TicketStatus::NEW->value;
+            $ticket = [
+                'subject' => data_get($values, 'support_tickets_subject'),
+                'content' => data_get($values, 'support_tickets_content'),
+                'department_id' => data_get($values, 'support_tickets_department')->id,
+                'priority_id' => data_get($values, 'support_tickets_priority')->id,
+                'severity_id' => data_get($values, 'support_tickets_severity')->id,
+            ];
 
             $purchaseIds = data_get($values, 'support_tickets_purchase_ids');
             if (array_key_exists('support_tickets_purchase_ids', $values) && $purchaseIds !== -1) {
-                $ticket->purchase_ids = json_encode($purchaseIds);
+                $ticket['purchase_ids'] = json_encode($purchaseIds);
             }
 
-            $ticket->save();
+            CreateTicket::handle($ticket);
 
             Output::i()->redirect(Ticket::viewUrl(), 'support_tickets_new_success');
         }
@@ -192,16 +196,22 @@ class tickets extends Controller
 
         if (! $id = Request::i()->id) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         if (! $ticket->canClose()) {
             Output::i()->error('test', 401);
+
+            return;
         }
 
         $ticket->close();
@@ -219,16 +229,22 @@ class tickets extends Controller
 
         if (! $id = Request::i()->id) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         if (! $ticket->canSolve()) {
             Output::i()->error('test', 401);
+
+            return;
         }
 
         $ticket->solve();
@@ -246,16 +262,22 @@ class tickets extends Controller
 
         if (! $id = Request::i()->id) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         if (! $ticket->canReopen()) {
             Output::i()->error('test', 401);
+
+            return;
         }
 
         $ticket->reopen();
@@ -273,12 +295,16 @@ class tickets extends Controller
 
         if (! $id = Request::i()->id) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
             Output::i()->error('test', 404);
+
+            return;
         }
 
         $ticket->delete();

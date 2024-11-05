@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\HigherOrderTapProxy;
 use Illuminate\Support\Optional;
 use IPS\Member;
-use IPS\Settings;
 use IPS\support\Reply;
+use IPS\support\sources\Actions\CreateReply;
+use IPS\support\sources\Actions\CreateTicket;
 use IPS\support\sources\Contracts\InboundEmailParserContract;
-use IPS\support\sources\Enums\TicketStatus;
 use IPS\support\Ticket;
 
 class Sendgrid implements InboundEmailParserContract
@@ -52,14 +52,18 @@ class Sendgrid implements InboundEmailParserContract
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function toReply(): Reply
     {
-        $reply = new Reply;
-        $reply->content = $this->content;
-        $reply->member_id = $this->member->member_id;
-        $reply->save();
+        /** @var Ticket $ticket */
+        $ticket = collect(Ticket::roots())->first();
 
-        return $reply;
+        return CreateReply::handle($ticket, [
+            'content' => $this->content,
+            'member_id' => $this->member->member_id,
+        ]);
     }
 
     /**
@@ -67,17 +71,14 @@ class Sendgrid implements InboundEmailParserContract
      */
     public function toTicket(string|int|null $departmentId = null, string|int|null $priorityId = null, string|int|null $severityId = null): Ticket
     {
-        $ticket = new Ticket;
-        $ticket->subject = $this->subject;
-        $ticket->content = $this->content;
-        $ticket->member_id = $this->member->member_id;
-        $ticket->department = $departmentId ?? Settings::i()->support_tickets_default_department ?? null;
-        $ticket->priority = $priorityId ?? Settings::i()->support_tickets_default_priority ?? null;
-        $ticket->severity = $severityId ?? Settings::i()->support_tickets_default_severity ?? null;
-        $ticket->status = TicketStatus::NEW->value;
-        $ticket->save();
-
-        return $ticket;
+        return CreateTicket::handle([
+            'subject' => $this->subject,
+            'content' => $this->content,
+            'member_id' => $this->member->member_id,
+            'department_id' => $departmentId,
+            'priority_id' => $priorityId,
+            'severity_id' => $severityId,
+        ]);
     }
 
     private function parseFrom(string $from): array

@@ -12,11 +12,13 @@ use IPS\Db;
 use IPS\Helpers\Form;
 use IPS\Http\Url;
 use IPS\Member;
+use IPS\nexus\Invoice;
 use IPS\nexus\Purchase;
 use IPS\Node\Model;
 use IPS\Notification;
 use IPS\Patterns\ActiveRecordIterator;
 use IPS\Settings;
+use IPS\support\sources\Actions\CreateReply;
 use IPS\support\sources\Enums\TicketStatus;
 use IPS\Theme;
 use OutOfRangeException;
@@ -200,6 +202,15 @@ class Ticket extends Model
                     }
                 });
             }
+
+            if ($department = $this->department()) {
+                if (filled($department->start_reply) && filled($department->auto_reply_member_id)) {
+                    CreateReply::handle($this, [
+                        'content' => $department->start_reply,
+                        'member_id' => $department->auto_reply_member_id,
+                    ]);
+                }
+            }
         }
 
         if (data_get($changes, 'status') === TicketStatus::CLOSED->value) {
@@ -285,6 +296,9 @@ class Ticket extends Model
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function close(): static
     {
         $this->status = TicketStatus::CLOSED->value;
@@ -293,6 +307,9 @@ class Ticket extends Model
         return $this;
     }
 
+    /**
+     * @throws Exception
+     */
     public function solve(): static
     {
         $this->status = TicketStatus::SOLVED->value;
@@ -301,6 +318,9 @@ class Ticket extends Model
         return $this;
     }
 
+    /**
+     * @throws Exception
+     */
     public function reopen(): static
     {
         $this->status = TicketStatus::PENDING->value;
@@ -319,6 +339,7 @@ class Ticket extends Model
             }
 
             try {
+                /** @var Invoice $invoice */
                 $invoice = $purchase->original_invoice;
 
                 $frontUrl = $invoice->url();

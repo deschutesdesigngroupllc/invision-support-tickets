@@ -441,6 +441,30 @@
                 "comment": "",
                 "unsigned": false,
                 "auto_increment": false
+            },
+            "support_tickets_departments_start_reply": {
+                "name": "support_tickets_departments_start_reply",
+                "type": "TEXT",
+                "length": null,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
+            },
+            "support_tickets_departments_auto_reply_member_id": {
+                "name": "support_tickets_departments_auto_reply_member_id",
+                "type": "BIGINT",
+                "length": null,
+                "decimals": null,
+                "values": null,
+                "allow_null": false,
+                "default": 0,
+                "comment": "",
+                "unsigned": true,
+                "auto_increment": false
             }
         },
         "indexes": {
