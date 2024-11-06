@@ -17,6 +17,7 @@ use IPS\support\sources\Enums\TicketStatus;
  * @property-read string $id
  * @property int $member_id
  * @property int $ticket_id
+ * @property int $automated
  * @property string $content
  * @property string $created_at
  * @property string $updated_at

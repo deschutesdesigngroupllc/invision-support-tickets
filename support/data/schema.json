@@ -376,6 +376,18 @@
                 "comment": "",
                 "unsigned": false,
                 "auto_increment": false
+            },
+            "support_tickets_replies_automated": {
+                "name": "support_tickets_replies_automated",
+                "type": "TINYINT",
+                "length": null,
+                "decimals": null,
+                "values": null,
+                "allow_null": false,
+                "default": 0,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
             }
         },
         "indexes": {
@@ -460,10 +472,58 @@
                 "length": null,
                 "decimals": null,
                 "values": null,
-                "allow_null": false,
-                "default": 0,
+                "allow_null": true,
+                "default": null,
                 "comment": "",
                 "unsigned": true,
+                "auto_increment": false
+            },
+            "support_tickets_departments_office_hours_time_start": {
+                "name": "support_tickets_departments_office_hours_time_start",
+                "type": "VARCHAR",
+                "length": 255,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
+            },
+            "support_tickets_departments_office_hours_time_end": {
+                "name": "support_tickets_departments_office_hours_time_end",
+                "type": "VARCHAR",
+                "length": 255,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
+            },
+            "support_tickets_departments_office_hours_out": {
+                "name": "support_tickets_departments_office_hours_out",
+                "type": "TEXT",
+                "length": null,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
+            },
+            "support_tickets_departments_office_hours_timezone": {
+                "name": "support_tickets_departments_office_hours_timezone",
+                "type": "VARCHAR",
+                "length": 255,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
                 "auto_increment": false
             }
         },

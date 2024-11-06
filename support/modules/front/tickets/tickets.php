@@ -61,6 +61,7 @@ class tickets extends Controller
     /**
      * @throws \IPS\Api\Exception
      * @throws ErrorException
+     * @throws Exception
      */
     public function view(): void
     {
@@ -81,7 +82,9 @@ class tickets extends Controller
         Output::i()->breadcrumb[] = [$ticket->url(), Member::loggedIn()->language()->addToStack('support_ticket')];
         Output::i()->title = Member::loggedIn()->language()->addToStack('support_ticket');
         Output::i()->output = Theme::i()->getTemplate('tickets', 'support', 'front')->ticket(
-            ticket: $ticket
+            ticket: $ticket,
+            department: $department = $ticket->department(),
+            averageResponseTime: $department->averageResponseTime()
         );
     }
 

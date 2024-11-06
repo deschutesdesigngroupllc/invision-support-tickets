@@ -1,4 +1,4 @@
-<ips:template parameters="$ticket" />
+<ips:template parameters="$ticket, $department, $averageResponseTime = null" />
 
 <div class="ipsBox ipsBox--padding i-margin-bottom_2">
     <div class="ipsSpanGrid">
@@ -8,6 +8,15 @@
                 {badge="$ticket" front="true"}
             </div>
             <p class="i-color_soft">Support ticket opened {datetime="$ticket->created_at"}</p>
+            {{if isset($averageResponseTime)}}
+                <div class="i-color_soft i-font-size_-2 i-font-weight_bold">
+                    {lang="support_tickets_departments_avg"}: {$averageResponseTime}
+                </div>
+            {{else}}
+                <div class="i-color_soft i-font-size_-2 i-font-weight_bold">
+                    {lang="support_tickets_departments_avg"}: {lang="support_tickets_departments_avg_none"}
+                </div>
+            {{endif}}
         </div>
         <div class="ipsSpanGrid__4 i-justify-content_end i-flex i-align-items_center i-gap_1">
             {{if $ticket->canReply()}}
@@ -43,10 +52,20 @@
                 </div>
             </div>
             <div>
-                <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_department"}</div>
-                <div class="i-color_soft">
-                    {$ticket->department()?->department}
+                <div class="i-font-size_3 i-font-weight_bold i-color_contrast">
+                    {lang="support_tickets_department"}
                 </div>
+                <div class="i-color_soft">
+                    {$department->department}
+                </div>
+                {{if isset($department->office_hours_time_start, $department->office_hours_time_end)}}
+                    <div class="i-color_soft i-font-size_-2 i-font-weight_bold">
+                        {lang="support_tickets_departments_office_hours"}: {$department->office_hours_time_start} - {$department->office_hours_time_end}
+                        <div class="i-font-weight_normal">
+                            {lang="timezone__$department->office_hours_timezone"}
+                        </div>
+                    </div>
+                {{endif}}
             </div>
             <div>
                 <div class="i-font-size_3 i-font-weight_bold i-color_contrast">{lang="support_tickets_updated_at"}</div>

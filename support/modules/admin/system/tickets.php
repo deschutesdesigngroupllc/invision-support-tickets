@@ -70,7 +70,7 @@ class tickets extends Controller
                 where: [Db::i()->findInSet('support_tickets_departments_groups', Arr::wrap($groups))]
             ))->keys()->toArray();
 
-            $table->where = [Db::i()->in('support_tickets_department', Arr::wrap($departments))];
+            $table->where[] = [Db::i()->in('support_tickets_department', Arr::wrap($departments))];
         }
 
         $table->quickSearch = [['support_tickets_subject', 'support_tickets_content'], 'support_tickets_content'];
@@ -374,7 +374,8 @@ class tickets extends Controller
         Output::i()->title = Member::loggedIn()->language()->addToStack('support_ticket');
         Output::i()->output = Theme::i()->getTemplate('tickets', 'support', 'admin')->ticketOverview(
             table: $table,
-            ticket: $ticket
+            ticket: $ticket,
+            averageResponseTime: $ticket->department()?->averageResponseTime()
         );
     }
 

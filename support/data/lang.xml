@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="support" version="10009">
+ <app key="support" version="10014">
   <word key="__app_support" js="0">Support</word>
   <word key="menutab__support" js="0">Support</word>
   <word key="menutab__support_icon" js="0">headset</word>
@@ -48,6 +48,7 @@
   <word key="support_tickets_member_id_desc" js="0">The member who filed the support ticket.</word>
   <word key="support_tickets_assigned_member_id" js="0">Assigned To</word>
   <word key="support_tickets_assigned_member_id_desc" js="0">The member responsible for resolving the support ticket.</word>
+  <word key="support_tickets_assigned_member_id_none" js="0">No Member Assigned</word>
   <word key="support_tickets_subject" js="0">Subject</word>
   <word key="support_tickets_subject_desc" js="0">A brief overview of the support ticket details</word>
   <word key="support_tickets_purchase_ids" js="0">Purchases</word>
@@ -82,6 +83,17 @@
   <word key="support_tickets_departments_start_reply_desc" js="0">Automatically reply with a preset message when a new support ticket is created in this department.</word>
   <word key="support_tickets_departments_auto_reply_member_id" js="0">Auto Reply Member</word>
   <word key="support_tickets_departments_auto_reply_member_id_desc" js="0">When an automatic reply is sent from this department, use this member as the author.</word>
+  <word key="support_tickets_departments_avg" js="0">Average Response Time</word>
+  <word key="support_tickets_departments_avg_none" js="0">No Response Yet</word>
+  <word key="support_tickets_departments_office_hours" js="0">Office Hours</word>
+  <word key="support_tickets_departments_office_hours_timezone" js="0">Timezone</word>
+  <word key="support_tickets_departments_office_hours_timezone_desc" js="0">The timezone the department operates in.</word>
+  <word key="support_tickets_departments_office_hours_time_start" js="0">Open</word>
+  <word key="support_tickets_departments_office_hours_time_start_desc" js="0">The time when the department is open to answering support tickets. Make sure to use 24 hour time.</word>
+  <word key="support_tickets_departments_office_hours_time_end" js="0">Closed</word>
+  <word key="support_tickets_departments_office_hours_time_end_desc" js="0">The time when the department is closed to answering support tickets. Make sure to use 24 hour time.</word>
+  <word key="support_tickets_departments_office_hours_out" js="0">Out-Of-Office Reply</word>
+  <word key="support_tickets_departments_office_hours_out_desc" js="0">If provided, a reply will be posted to the support ticket if it is created out of office hours.</word>
   <word key="support_tickets_severities_severity" js="0">Severity</word>
   <word key="support_tickets_severities_color" js="0">Color</word>
   <word key="support_tickets_default_severity" js="0">Default</word>

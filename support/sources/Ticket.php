@@ -5,6 +5,7 @@ namespace IPS\support;
 use DateInterval;
 use ErrorException;
 use Exception;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use IPS\Application;
 use IPS\DateTime;
@@ -16,6 +17,7 @@ use IPS\nexus\Invoice;
 use IPS\nexus\Purchase;
 use IPS\Node\Model;
 use IPS\Notification;
+use IPS\Patterns\ActiveRecord;
 use IPS\Patterns\ActiveRecordIterator;
 use IPS\Settings;
 use IPS\support\sources\Actions\CreateReply;
@@ -208,6 +210,17 @@ class Ticket extends Model
                     CreateReply::handle($this, [
                         'content' => $department->start_reply,
                         'member_id' => $department->auto_reply_member_id,
+                        'automated' => 1,
+                    ]);
+                }
+            }
+
+            if ($this->outOfOffice()) {
+                if (filled($department->office_hours_time_start) && filled($department->office_hours_time_end) && filled($department->office_hours_out)) {
+                    CreateReply::handle($this, [
+                        'content' => $department->office_hours_out,
+                        'member_id' => $department->auto_reply_member_id,
+                        'automated' => 1,
                     ]);
                 }
             }
@@ -483,5 +496,41 @@ class Ticket extends Model
         } catch (OutOfRangeException $exception) {
             return null;
         }
+    }
+
+    public function author(): Member|ActiveRecord
+    {
+        return Member::load($this->member_id);
+    }
+
+    public function outOfOffice(): bool
+    {
+        if (blank($this->created_at)) {
+            return false;
+        }
+
+        $member = $this->author();
+        if (blank($member) || blank($member->member_id)) {
+            return false;
+        }
+
+        $department = $this->department();
+        if (blank($department)) {
+            return false;
+        }
+
+        $start = $department->office_hours_time_start;
+        $end = $department->office_hours_time_end;
+        if (blank($start) || blank($end)) {
+            return false;
+        }
+
+        $timezone = $department->office_hours_timezone ?? 'UTC';
+        $today = Carbon::today();
+        $startTime = $today->copy()->setTimeFrom($start)->shiftTimezone($timezone);
+        $endTime = $today->copy()->setTimeFrom($end)->shiftTimezone($timezone);
+        $submitted = Carbon::parse($this->created_at)->setTimezone($timezone);
+
+        return ! $submitted->isBetween($startTime, $endTime);
     }
 }

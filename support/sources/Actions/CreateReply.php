@@ -21,6 +21,7 @@ class CreateReply
         $reply->content = data_get($data, 'content');
         $reply->ticket_id = $ticket->id;
         $reply->member_id = data_get($data, 'member_id');
+        $reply->automated = data_get($data, 'automated', 0);
         $reply->save();
 
         return $reply;

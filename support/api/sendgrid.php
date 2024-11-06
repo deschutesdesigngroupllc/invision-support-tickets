@@ -23,6 +23,9 @@ class sendgrid extends Controller
      * POST /support/sendgrid
      * Process an inbound email from Sendgrid.
      *
+     * @apiparam	string	subject 	The support ticket subject.
+     * @apiparam	string	text 	The support tickets main body content.
+     * @apiparam	string	from 	The support tickets author. Should be in the format "Firstname Lastname flastname@email.com".
      * @throws		1APP/1	PARSER_ERROR		Unable to parse the inbound email.
      * @throws		1APP/2	WEBHOOK_NOT_ENABLED		The webhook is not enabled.
      * @throws		1APP/3	PAYLOAD_INVALID		The incoming payload did not contain the required inputs.
@@ -60,7 +63,7 @@ class sendgrid extends Controller
     }
 
     /**
-     * POST /support/sendgrid/department/{department}
+     * POST /support/sendgrid/{department}/department
      * Process an inbound email from Sendgrid and assign it to a specific department.
      *
      * @apiparam	string	department 	The department ID to assign the support ticket to.
@@ -71,7 +74,7 @@ class sendgrid extends Controller
      * @apireturn	void
      * @return Response
      */
-    public function POSTitem(string $department)
+    public function POSTitem_department(string $department)
     {
         $mailers = Settings::i()->support_tickets_mailers;
 
