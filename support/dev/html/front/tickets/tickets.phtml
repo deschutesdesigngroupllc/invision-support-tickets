@@ -53,7 +53,6 @@
                                         {{if $ticket->canReopen()}}
                                             <a href='{url="app=support&module=tickets&controller=tickets&do=reopen&id={$ticket->id}"}' class="ipsButton ipsButton--soft" style="text-wrap: nowrap;">{lang="support_tickets_reopen"}</a>
                                         {{endif}}
-                                        <a href='{url="app=support&module=tickets&controller=tickets&do=delete&id={$ticket->id}"}' class="ipsButton ipsButton--icon" style="text-wrap: nowrap;" title="Delete" data-ipsTooltip><i class="fa-solid fa-times-circle"></i></a>
                                     </div>
                                 </div>
                             </div>

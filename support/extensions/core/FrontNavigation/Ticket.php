@@ -46,6 +46,10 @@ class Ticket extends FrontNavigationAbstract
 
     public function canAccessContent(): bool
     {
+        if (! Member::loggedIn()->member_id) {
+            return false;
+        }
+
         return true;
     }
 

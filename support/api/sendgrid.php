@@ -26,6 +26,7 @@ class sendgrid extends Controller
      * @apiparam	string	subject 	The support ticket subject.
      * @apiparam	string	text 	The support tickets main body content.
      * @apiparam	string	from 	The support tickets author. Should be in the format "Firstname Lastname flastname@email.com".
+     * @apiparam	string	to 	The email address the support ticket is being sent to. Can be used to assign to a department.
      * @throws		1APP/1	PARSER_ERROR		Unable to parse the inbound email.
      * @throws		1APP/2	WEBHOOK_NOT_ENABLED		The webhook is not enabled.
      * @throws		1APP/3	PAYLOAD_INVALID		The incoming payload did not contain the required inputs.

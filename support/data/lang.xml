@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="support" version="10014">
+ <app key="support" version="10016">
   <word key="__app_support" js="0">Support</word>
   <word key="menutab__support" js="0">Support</word>
   <word key="menutab__support_icon" js="0">headset</word>
@@ -78,6 +78,8 @@
   <word key="support_tickets_departments_groups_desc" js="0">The assigned groups for the department. If a customer support staff member does not have the ACP permission to see all tickets, they will only see tickets assigned to departments they are in the respectable groups of.</word>
   <word key="support_tickets_default_department" js="0">Default</word>
   <word key="support_tickets_default_department_desc" js="0">Enable to make this the default department when creating a new support ticket.</word>
+  <word key="support_tickets_departments_email" js="0">Email</word>
+  <word key="support_tickets_departments_email_desc" js="0">If using inbound email parsing, email sent to this address will be assigned to this department.</word>
   <word key="support_tickets_departments_replies" js="0">Replies</word>
   <word key="support_tickets_departments_start_reply" js="0">Start Reply</word>
   <word key="support_tickets_departments_start_reply_desc" js="0">Automatically reply with a preset message when a new support ticket is created in this department.</word>

@@ -14,6 +14,7 @@ use IPS\Settings;
 /**
  * @property-read string $id;
  * @property string $department
+ * @property string $email
  * @property int $order
  * @property string|null $groups
  * @property int|null $auto_reply_member_id
@@ -29,7 +30,7 @@ class Department extends Model implements Permissions
 
     public static string $nodeTitle = 'support_tickets_department';
 
-    protected static array $databaseIdFields = ['support_tickets_departments_id'];
+    protected static array $databaseIdFields = ['support_tickets_departments_id', 'support_tickets_departments_email'];
 
     public static ?string $databaseTable = 'support_tickets_departments';
 
@@ -63,6 +64,7 @@ class Department extends Model implements Permissions
             'options' => collect(Group::groups())->toArray(),
         ]));
         $form->add(new Form\YesNo('support_tickets_default_department', Settings::i()->support_tickets_default_department === $this->id && ! blank($this->id) ?? false, true));
+        $form->add(new Form\Email('support_tickets_departments_email', $this->email ?? null, false));
 
         $form->addHeader('support_tickets_departments_replies');
         $form->add(new Form\Member('support_tickets_departments_auto_reply_member_id', $this->auto_reply_member_id ? Member::load($this->auto_reply_member_id) : null, true));

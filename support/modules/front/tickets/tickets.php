@@ -38,8 +38,16 @@ class tickets extends Controller
     {
         $license = new License;
 
-        if (! $license->active()) {
-            throw new Exception('The support application is not active.');
+        try {
+            if (! $license->active()) {
+                throw new Exception('The support application is not active.', 401);
+            }
+
+            if (! Member::loggedIn()->member_id) {
+                throw new Exception('You must be logged in to submit a support ticket.', 401);
+            }
+        } catch (Exception $e) {
+            Output::i()->error($e->getMessage(), $e->getCode(), $e->getCode());
         }
 
         parent::execute();
@@ -66,17 +74,13 @@ class tickets extends Controller
     public function view(): void
     {
         if (! $id = Request::i()->id) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         Output::i()->breadcrumb[] = [$ticket->url(), Member::loggedIn()->language()->addToStack('support_ticket')];
@@ -95,17 +99,13 @@ class tickets extends Controller
     public function reply(): void
     {
         if (! $id = Request::i()->id) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         $form = new Form(submitLang: 'submit');
@@ -178,7 +178,11 @@ class tickets extends Controller
                 $ticket['purchase_ids'] = json_encode($purchaseIds);
             }
 
-            CreateTicket::handle($ticket);
+            try {
+                CreateTicket::handle($ticket);
+            } catch (Exception $exception) {
+                Output::i()->error($exception->getMessage(), $exception->getCode(), $exception->getCode());
+            }
 
             Output::i()->redirect(Ticket::viewUrl(), 'support_tickets_new_success');
         }
@@ -198,23 +202,17 @@ class tickets extends Controller
         Request::i()->confirmedDelete('support_tickets_close_confirm', 'support_tickets_close_confirm_desc', 'support_tickets_close');
 
         if (! $id = Request::i()->id) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         if (! $ticket->canClose()) {
-            Output::i()->error('test', 401);
-
-            return;
+            Output::i()->error('You do not have permission to close this support ticket.', 403, 403);
         }
 
         $ticket->close();
@@ -231,23 +229,17 @@ class tickets extends Controller
         Request::i()->confirmedDelete('support_tickets_solve_confirm', 'support_tickets_solve_confirm_desc', 'support_tickets_solve');
 
         if (! $id = Request::i()->id) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         if (! $ticket->canSolve()) {
-            Output::i()->error('test', 401);
-
-            return;
+            Output::i()->error('You do not have permission to mark this support ticket as solved.', 403, 403);
         }
 
         $ticket->solve();
@@ -264,54 +256,21 @@ class tickets extends Controller
         Request::i()->confirmedDelete('support_tickets_reopen_confirm', 'support_tickets_reopen_confirm_desc', 'support_tickets_reopen');
 
         if (! $id = Request::i()->id) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $e) {
-            Output::i()->error('test', 404);
-
-            return;
+            Output::i()->error('We could not find the support ticket you were looking for.', 404, 404);
         }
 
         if (! $ticket->canReopen()) {
-            Output::i()->error('test', 401);
-
-            return;
+            Output::i()->error('You do not have permission to reopen this support ticket.', 403, 403);
         }
 
         $ticket->reopen();
 
         Output::i()->redirect(Ticket::viewUrl(), 'support_tickets_reopen_success');
-    }
-
-    /**
-     * @throws \IPS\Api\Exception
-     * @throws Exception
-     */
-    protected function delete(): void
-    {
-        Request::i()->confirmedDelete();
-
-        if (! $id = Request::i()->id) {
-            Output::i()->error('test', 404);
-
-            return;
-        }
-
-        try {
-            $ticket = Ticket::load($id);
-        } catch (\OutOfRangeException $e) {
-            Output::i()->error('test', 404);
-
-            return;
-        }
-
-        $ticket->delete();
-
-        Output::i()->redirect(Ticket::viewUrl(), 'support_tickets_delete_success');
     }
 }

@@ -310,14 +310,14 @@ class tickets extends Controller
     protected function view(): void
     {
         if (! $id = Request::i()->id) {
-            throw new Exception('Please provide a ticket ID.');
+            throw new Exception('Please provide a ticket ID.', 422);
         }
 
         try {
             $ticket = Ticket::load($id);
             $member = Member::load($ticket->member_id);
         } catch (\OutOfRangeException $exception) {
-            throw new Exception('The ticket you provided could not be found.');
+            throw new Exception('The ticket you provided could not be found.', 404);
         }
 
         $table = new TableDb(Reply::$databaseTable, Url::internal('app=support&module=system&controller=tickets&do=replies')->setQueryString('id', $id), ['support_tickets_replies_ticket_id=?', $id]);
@@ -385,13 +385,13 @@ class tickets extends Controller
     public function assign(): void
     {
         if (! $id = Request::i()->id) {
-            throw new Exception('Please provide a ticket ID.');
+            throw new Exception('Please provide a ticket ID.', 422);
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $exception) {
-            throw new Exception('The ticket you provided could not be found.');
+            throw new Exception('The ticket you provided could not be found.', 404);
         }
 
         $form = new Form(submitLang: 'support_tickets_assign');
@@ -415,13 +415,13 @@ class tickets extends Controller
     public function transfer(): void
     {
         if (! $id = Request::i()->id) {
-            throw new Exception('Please provide a ticket ID.');
+            throw new Exception('Please provide a ticket ID.', 422);
         }
 
         try {
             $ticket = Ticket::load($id);
         } catch (\OutOfRangeException $exception) {
-            throw new Exception('The ticket you provided could not be found.');
+            throw new Exception('The ticket you provided could not be found.', 404);
         }
 
         $form = new Form(submitLang: 'support_tickets_transfer');

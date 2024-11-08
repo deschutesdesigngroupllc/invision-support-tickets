@@ -61,7 +61,7 @@ class Reply extends Model
         $ticket = $this->parent();
 
         if (is_null($ticket)) {
-            throw new Exception('Unable to find ticket for reply.');
+            throw new Exception('Unable to find ticket for reply.', 404);
         }
 
         $form->addTab('support_ticket_reply');

@@ -172,7 +172,7 @@ class Ticket extends Model
                 $date = DateTime::create()->sub(new DateInterval("PT{$interval}M"))->getTimestamp();
 
                 if (Db::i()->select('support_tickets_created_at', Ticket::$databaseTable, ['support_tickets_created_at>?', $date])->count()) {
-                    throw new Exception('You have exceed the amount of tickets that can be submitted in the configured time interval.');
+                    throw new Exception('You have exceed the amount of tickets that can be submitted in the configured time interval.', 429);
                 }
             }
         }

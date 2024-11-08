@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\HigherOrderTapProxy;
 use Illuminate\Support\Optional;
 use IPS\Member;
+use IPS\support\Department;
 use IPS\support\Reply;
 use IPS\support\sources\Actions\CreateReply;
 use IPS\support\sources\Actions\CreateTicket;
@@ -19,6 +20,8 @@ class Sendgrid implements InboundEmailParserContract
 
     protected string $content;
 
+    protected ?string $to;
+
     protected Member|Optional $member;
 
     public static function handle(Request $request): InboundEmailParserContract|HigherOrderTapProxy
@@ -26,6 +29,7 @@ class Sendgrid implements InboundEmailParserContract
         return tap(new static, function (Sendgrid $sendgrid) use ($request) {
             $sendgrid->subject = $request->input('subject', 'Unable to parse subject');
             $sendgrid->content = $request->input('text', 'Unable to parse body');
+            $sendgrid->to = $request->input('to');
             $sendgrid->member = optional($request->input('from'), function (string $email) use ($sendgrid) {
                 [$name, $email] = $sendgrid->parseFrom($email);
 
@@ -71,7 +75,7 @@ class Sendgrid implements InboundEmailParserContract
      */
     public function toTicket(string|int|null $departmentId = null, string|int|null $priorityId = null, string|int|null $severityId = null): Ticket
     {
-        return CreateTicket::handle([
+        $ticket = CreateTicket::handle([
             'subject' => $this->subject,
             'content' => $this->content,
             'member_id' => $this->member->member_id,
@@ -79,6 +83,18 @@ class Sendgrid implements InboundEmailParserContract
             'priority_id' => $priorityId,
             'severity_id' => $severityId,
         ]);
+
+        if (filled($this->to)) {
+            try {
+                $department = Department::load($this->to, 'support_tickets_departments_email');
+
+                $ticket->department = $department->id;
+                $ticket->save();
+            } catch (\OutOfRangeException $e) {
+            }
+        }
+
+        return $ticket;
     }
 
     private function parseFrom(string $from): array

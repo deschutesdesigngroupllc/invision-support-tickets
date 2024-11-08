@@ -525,6 +525,18 @@
                 "comment": "",
                 "unsigned": false,
                 "auto_increment": false
+            },
+            "support_tickets_departments_email": {
+                "name": "support_tickets_departments_email",
+                "type": "VARCHAR",
+                "length": 255,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
+                "auto_increment": false
             }
         },
         "indexes": {
