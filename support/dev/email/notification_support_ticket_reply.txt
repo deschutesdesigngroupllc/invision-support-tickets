@@ -1,3 +1,0 @@
-<ips:template parameters="$ticket, $reply, $email" />
-
-This is a test.
