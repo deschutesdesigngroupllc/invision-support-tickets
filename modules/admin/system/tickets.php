@@ -22,10 +22,12 @@ use IPS\Member;
 use IPS\Node\Controller;
 use IPS\Output;
 use IPS\Request;
+use IPS\Settings;
 use IPS\support\Department;
 use IPS\support\Priority;
 use IPS\support\Reply;
 use IPS\support\Severity;
+use IPS\support\sources\Enums\TicketFilter;
 use IPS\support\sources\Enums\TicketStatus;
 use IPS\support\Ticket;
 use IPS\Theme;
@@ -280,17 +282,11 @@ class tickets extends Controller
             return $buttons;
         };
 
-        $table->filter = Request::i()->filter ?: 'support_tickets_filter_needing_reply';
+        $table->filter = Request::i()->filter ?: Settings::i()->support_tickets_table_filter ?: 'support_tickets_filter_needing_reply';
 
-        $table->filters['support_tickets_filter_all'] = ['support_tickets_status IS NOT NULL'];
-        $table->filters['support_tickets_filter_assigned'] = ['support_tickets_assigned_member_id=?', Member::loggedIn()->member_id];
-        $table->filters['support_tickets_filter_assigned_needing_reply'] = ['support_tickets_assigned_member_id=? AND '.Db::i()->findInSet('support_tickets_status', [TicketStatus::OPEN->value, TicketStatus::NEW->value]), Member::loggedIn()->member_id];
-        $table->filters['support_tickets_filter_new'] = ['support_tickets_status=?', TicketStatus::NEW->value];
-        $table->filters['support_tickets_filter_needing_reply'] = [Db::i()->findInSet('support_tickets_status', [TicketStatus::OPEN->value, TicketStatus::NEW->value])];
-        $table->filters['support_tickets_filter_waiting_reply'] = [Db::i()->findInSet('support_tickets_status', [TicketStatus::PENDING->value])];
-        $table->filters['support_tickets_filter_hold'] = ['support_tickets_status=?', TicketStatus::ON_HOLD->value];
-        $table->filters['support_tickets_filter_solved'] = ['support_tickets_status=?', TicketStatus::SOLVED->value];
-        $table->filters['support_tickets_filter_closed'] = ['support_tickets_status=?', TicketStatus::CLOSED->value];
+        foreach (TicketFilter::cases() as $filter) {
+            $table->filters[$filter->value] = $filter->getQuery();
+        }
 
         Output::i()->sidebar['actions']['add'] = [
             'primary' => true,

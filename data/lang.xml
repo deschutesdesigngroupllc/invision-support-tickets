@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="support" version="10017">
+ <app key="support" version="10018">
   <word key="__app_support" js="0">Support</word>
   <word key="menutab__support" js="0">Support</word>
   <word key="menutab__support_icon" js="0">headset</word>
@@ -22,6 +22,9 @@
   <word key="support_tickets_settings_license_tab" js="0">License</word>
   <word key="support_tickets_settings_mail_tab" js="0">Mail</word>
   <word key="support_tickets_settings_config_tab" js="0">Configuration</word>
+  <word key="support_tickets_table" js="0">Tickets</word>
+  <word key="support_tickets_table_filter" js="0">Default Filter</word>
+  <word key="support_tickets_table_filter_desc" js="0">The default filter to use on the ticket table.</word>
   <word key="support_tickets_submission" js="0">Submissions</word>
   <word key="support_tickets_submission_interval" js="0">Interval</word>
   <word key="support_tickets_submission_interval_none" js="0">No limit</word>

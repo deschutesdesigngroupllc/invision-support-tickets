@@ -5,6 +5,7 @@ namespace IPS\support\modules\admin\system;
 use DomainException;
 use Exception;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Collection;
 use IPS\Dispatcher;
 use IPS\Dispatcher\Controller;
 use IPS\Helpers\Form;
@@ -14,6 +15,7 @@ use IPS\Output;
 use IPS\Request;
 use IPS\Settings as IPSSettings;
 use IPS\support\License;
+use IPS\support\sources\Enums\TicketFilter;
 
 use function defined;
 
@@ -69,6 +71,12 @@ class settings extends Controller
         ]));
 
         $form->addTab('support_tickets_settings_config_tab');
+        $form->addHeader('support_tickets_table');
+        $form->add(new Form\Select('support_tickets_table_filter', IPSSettings::i()->support_tickets_table_filter ?: null, false, [
+            'multiple' => false,
+            'options' => Collection::make(TicketFilter::cases())->mapWithKeys(fn (TicketFilter $filter) => [$filter->value => Member::loggedIn()->language()->addToStack($filter->value, $filter->value)])->toArray(),
+        ]));
+
         $form->addHeader('support_tickets_submission');
         $form->add(new Form\Interval('support_tickets_submission_interval', IPSSettings::i()->support_tickets_submission_interval ?? 0, false, [
             'valueAs' => Form\Interval::MINUTES,

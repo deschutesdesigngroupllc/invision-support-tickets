@@ -1,0 +1,16 @@
+{
+    "normal": {
+        "added": [
+            "support_tickets_table",
+            "support_tickets_table_filter",
+            "support_tickets_table_filter_desc"
+        ],
+        "edited": [],
+        "removed": []
+    },
+    "js": {
+        "added": [],
+        "edited": [],
+        "removed": []
+    }
+}
