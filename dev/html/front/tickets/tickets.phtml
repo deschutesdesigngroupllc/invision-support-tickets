@@ -1,0 +1,69 @@
+<ips:template parameters="$tickets = []"/>
+
+<div class="ipsPageHeader--general ipsBox ipsPull">
+    <header class="ipsPageHeader">
+        <div class="ipsPageHeader__row">
+            <div class="ipsPageHeader__primary">
+                <h1 class="ipsPageHeader__title">{lang="support_tickets"}</h1>
+                <p class="ipsPageHeader__desc">{lang="support_tickets_desc"}</p>
+            </div>
+            <a href='{url="app=support&module=tickets&controller=tickets&do=new" seoTemplate="create_support_ticket"}' class="ipsButton ipsButton--primary">{lang="support_tickets_new"}</span></a>
+        </div>
+    </header>
+</div>
+
+{{if count($tickets)}}
+<div class="ipsBox ipsPull">
+    <i-data>
+        <ul class="ipsData ipsData--table">
+            {{foreach $tickets as $ticket}}
+            <li class="ipsData__item">
+                <a href='{url="app=support&module=tickets&controller=tickets&do=view&id={$ticket->id}" seoTemplate="view_support_ticket"}' class="ipsLinkPanel" aria-hidden="true"><span>View Details</span></a>
+                <div class="ipsData__content">
+                    <div class="ipsData__main">
+                        <div class="ipsSpanGrid">
+                            <div class="ipsSpanGrid__8 i-flex i-align-items_center i-flex_10 i-gap_2">
+                                <div class="i-basis_40 i-flex_00" title="Member Subscription" data-ipstooltip="">
+                                    <div class="ipsThumb">
+                                        <i class="fa-solid fa-headset"></i>
+                                    </div>
+                                </div>
+                                <div class="i-flex i-flex-direction_column">
+                                    <div class="i-flex i-align-items_center i-gap_1">
+                                        <div class="i-font-weight_bold i-color_contrast">{$ticket->subject}</div>
+                                        {badge="$ticket->id" front="true"}
+                                    </div>
+                                    <div class="i-font-size_-2 i-color_soft">Last Updated: {datetime="$ticket->updated_at"}</div>
+                                    {{if $reply = $ticket->latestReply()}}
+                                    <div class="i-font-size_-2 i-margin-top_1">
+                                        <div class="i-font-weight_semi-bold">Most Recent Reply:</div>
+                                        {expression="$reply->content" raw="true"}
+                                    </div>
+                                    {{endif}}
+                                </div>
+                            </div>
+                            <div class="ipsSpanGrid__4 i-justify-content_end i-flex i-align-items_center i-gap_1">
+                                <a href='{url="app=support&module=tickets&controller=tickets&do=view&id={$ticket->id}" seoTemplate="view_support_ticket"}' class="ipsButton ipsButton--primary" style="text-wrap: nowrap;">{lang="support_tickets_view"}</a>
+                                {{if $ticket->canClose()}}
+                                <a href='{url="app=support&module=tickets&controller=tickets&do=close&id={$ticket->id}"}' class="ipsButton ipsButton--secondary" style="text-wrap: nowrap;">{lang="support_tickets_close"}</a>
+                                {{endif}}
+                                {{if $ticket->canSolve()}}
+                                <a href='{url="app=support&module=tickets&controller=tickets&do=solve&id={$ticket->id}"}' class="ipsButton ipsButton--positive" style="text-wrap: nowrap;">{lang="support_tickets_solve"}</a>
+                                {{endif}}
+                                {{if $ticket->canReopen()}}
+                                <a href='{url="app=support&module=tickets&controller=tickets&do=reopen&id={$ticket->id}"}' class="ipsButton ipsButton--soft" style="text-wrap: nowrap;">{lang="support_tickets_reopen"}</a>
+                                {{endif}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            {{endforeach}}
+        </ul>
+    </i-data>
+</div>
+{{else}}
+<div class="i-text-align_center i-font-weight_light i-color_soft">
+    Open a support ticket to get started.
+</div>
+{{endif}}

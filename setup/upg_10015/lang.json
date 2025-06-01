@@ -1,0 +1,15 @@
+{
+    "normal": {
+        "added": [
+            "support_tickets_departments_email",
+            "support_tickets_departments_email_desc"
+        ],
+        "edited": [],
+        "removed": []
+    },
+    "js": {
+        "added": [],
+        "edited": [],
+        "removed": []
+    }
+}

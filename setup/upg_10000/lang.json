@@ -1,0 +1,42 @@
+{
+    "normal": {
+        "added": [
+            "__app_support",
+            "menutab__support",
+            "menutab__support_icon",
+            "menu__support_system",
+            "menu__support_system_tickets",
+            "menu__support_system_settings",
+            "menu__support_system_severities",
+            "menu__support_system_priorities",
+            "module__support_tickets",
+            "support_ticket",
+            "support_ticket_notes",
+            "support_tickets_id",
+            "support_tickets_member_id",
+            "support_tickets_assigned_member_id",
+            "support_tickets_subject",
+            "support_tickets_content",
+            "support_tickets_priority",
+            "support_tickets_severity",
+            "support_tickets_status",
+            "support_tickets_notes",
+            "support_tickets_updated_at",
+            "support_tickets_created_at",
+            "r__tickets",
+            "r__tickets_manage",
+            "r__severities",
+            "r__severities_manage",
+            "r__priorities",
+            "r__priorities_manage",
+            "support_tickets"
+        ],
+        "edited": [],
+        "removed": []
+    },
+    "js": {
+        "added": [],
+        "edited": [],
+        "removed": []
+    }
+}
