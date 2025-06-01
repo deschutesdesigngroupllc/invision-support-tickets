@@ -34,5 +34,9 @@
     {
         "key": "support_tickets_submission_interval",
         "default": "0"
+    },
+    {
+        "key": "support_tickets_table_filter",
+        "default": "support_tickets_filter_needing_reply"
     }
 ]

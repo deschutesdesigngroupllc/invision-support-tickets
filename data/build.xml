@@ -11,4 +11,5 @@
  <setting key="support_tickets_mailers"><![CDATA[{"key":"support_tickets_mailers","default":"none"}]]></setting>
  <setting key="support_tickets_notifications_submitted_group"><![CDATA[{"key":"support_tickets_notifications_submitted_group","default":""}]]></setting>
  <setting key="support_tickets_submission_interval"><![CDATA[{"key":"support_tickets_submission_interval","default":"0"}]]></setting>
+ <setting key="support_tickets_table_filter"><![CDATA[{"key":"support_tickets_table_filter","default":"support_tickets_filter_needing_reply"}]]></setting>
 </build>
