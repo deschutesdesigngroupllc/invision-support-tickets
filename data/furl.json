@@ -1,0 +1,17 @@
+{
+    "topLevel": "",
+    "pages": {
+        "view_support_ticket": {
+            "friendly": "support\/tickets\/{#id}",
+            "real": "app=support&module=tickets&controller=tickets&do=view"
+        },
+        "create_support_ticket": {
+            "friendly": "support\/tickets\/new",
+            "real": "app=support&module=tickets&controller=tickets&do=new"
+        },
+        "support_tickets": {
+            "friendly": "support\/tickets",
+            "real": "app=support&module=tickets&controller=tickets"
+        }
+    }
+}

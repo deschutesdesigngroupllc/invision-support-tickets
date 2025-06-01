@@ -1,0 +1,18 @@
+{
+    "core": {
+        "EditorLocations": {
+            "Note": "IPS\\support\\extensions\\core\\EditorLocations\\Note",
+            "Reply": "IPS\\support\\extensions\\core\\EditorLocations\\Reply",
+            "Ticket": "IPS\\support\\extensions\\core\\EditorLocations\\Ticket"
+        },
+        "FrontNavigation": {
+            "Ticket": "IPS\\support\\extensions\\core\\FrontNavigation\\Ticket"
+        },
+        "Notifications": {
+            "Ticket": "IPS\\support\\extensions\\core\\Notifications\\Ticket"
+        },
+        "OutputPlugins": {
+            "Badge": "IPS\\support\\extensions\\core\\OutputPlugins\\Badge"
+        }
+    }
+}

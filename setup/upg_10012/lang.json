@@ -1,0 +1,23 @@
+{
+    "normal": {
+        "added": [
+            "support_tickets_assigned_member_id_none",
+            "support_tickets_departments_avg",
+            "support_tickets_departments_office_hours",
+            "support_tickets_departments_office_hours_time_start",
+            "support_tickets_departments_office_hours_time_start_desc",
+            "support_tickets_departments_office_hours_time_end",
+            "support_tickets_departments_office_hours_time_end_desc",
+            "support_tickets_departments_office_hours_out",
+            "support_tickets_departments_office_hours_out_desc",
+            "support_tickets_departments_avg_none"
+        ],
+        "edited": [],
+        "removed": []
+    },
+    "js": {
+        "added": [],
+        "edited": [],
+        "removed": []
+    }
+}

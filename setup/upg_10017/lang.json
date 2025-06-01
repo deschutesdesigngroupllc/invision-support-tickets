@@ -1,0 +1,20 @@
+{
+    "normal": {
+        "added": [
+            "editor__support_Note",
+            "editor__support_Reply",
+            "editor__support_Ticket"
+        ],
+        "edited": [
+            "support_tickets_notifications_submitted_group_desc",
+            "support_tickets_departments_groups_desc",
+            "support_tickets_departments_office_hours_out_desc"
+        ],
+        "removed": []
+    },
+    "js": {
+        "added": [],
+        "edited": [],
+        "removed": []
+    }
+}

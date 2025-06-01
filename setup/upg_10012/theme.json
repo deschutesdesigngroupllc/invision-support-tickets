@@ -1,0 +1,22 @@
+{
+    "html": {
+        "added": [],
+        "edited": [
+            "front\/tickets\/ticket",
+            "admin\/tickets\/ticketOverview",
+            "front\/tickets\/ticket",
+            "admin\/tickets\/ticketOverview"
+        ],
+        "removed": []
+    },
+    "css": {
+        "added": [],
+        "edited": [],
+        "removed": []
+    },
+    "resources": {
+        "added": [],
+        "edited": [],
+        "removed": []
+    }
+}

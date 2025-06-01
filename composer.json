@@ -1,8 +1,8 @@
 {
-    "require-dev": {
-        "laravel/pint": "^1.18"
-    },
-    "scripts": {
-        "lint": "./vendor/bin/pint support"
+    "name": "deschutesdesigngroupllc/invision-support-tickets",
+    "version": "1.0.0",
+    "require": {
+        "illuminate/support": "^11.30",
+        "illuminate/filesystem": "^11.30"
     }
 }

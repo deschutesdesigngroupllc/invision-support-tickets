@@ -1,0 +1,38 @@
+[
+    {
+        "key": "support_tickets_commerce_enable",
+        "default": "false"
+    },
+    {
+        "key": "support_tickets_default_department",
+        "default": ""
+    },
+    {
+        "key": "support_tickets_default_priority",
+        "default": ""
+    },
+    {
+        "key": "support_tickets_default_severity",
+        "default": ""
+    },
+    {
+        "key": "support_tickets_instance_id",
+        "default": ""
+    },
+    {
+        "key": "support_tickets_license_key",
+        "default": ""
+    },
+    {
+        "key": "support_tickets_mailers",
+        "default": "none"
+    },
+    {
+        "key": "support_tickets_notifications_submitted_group",
+        "default": ""
+    },
+    {
+        "key": "support_tickets_submission_interval",
+        "default": "0"
+    }
+]
